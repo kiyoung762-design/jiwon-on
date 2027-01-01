@@ -19,7 +19,7 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/app.css?v=1.2.0">
+<link rel="stylesheet" href="css/app.css?v=1.2.1">
 </head>
 <body>
 <div class="app-shell">
@@ -56,12 +56,17 @@
   <main>
     <!-- ══════════ 홈 ══════════ -->
     <section id="view-home" class="view" aria-label="홈">
+      <!-- v1.2.1 · 홈 전면 10초 실사 드라마 영상: 브로커에 시달리다가 직접 찾고 웃는 사장님 -->
+      <figure class="story-card">
+        <div class="story-frame">
+          <video class="story-video" autoplay muted loop playsinline preload="metadata" poster="assets/story_broker_smile_poster.jpg" aria-label="브로커에 시달리던 사장님이 정책자금백서를 보고 활짝 웃는 10초 실사 영상">
+            <source src="assets/story_broker_smile_10s.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="story-caption">브로커 없이, 직접 찾는 순간</figcaption>
+      </figure>
+
       <div class="hero">
-        <div class="hero-poster" aria-hidden="true"></div>
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/jiwonon_hero_poster.jpg" aria-hidden="true" tabindex="-1">
-          <source src="assets/jiwonon_hero_10s.mp4" type="video/mp4">
-        </video>
-        <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-inner">
           <span class="hero-kicker">2027.1.2 기준 · 공식 공고 원문만</span>
           <h1>몰라서 못 받던 정책자금,<br><em>이제 브로커 없이</em><br>직접 찾으세요.</h1>
@@ -419,9 +424,9 @@
 <div id="sheetRoot"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=1.2.0"></script>
-<script src="js/data-startup.js?v=1.2.0"></script>
-<script src="js/engine.js?v=1.2.0"></script>
-<script src="js/app.js?v=1.2.0"></script>
+<script src="js/data.js?v=1.2.1"></script>
+<script src="js/data-startup.js?v=1.2.1"></script>
+<script src="js/engine.js?v=1.2.1"></script>
+<script src="js/app.js?v=1.2.1"></script>
 </body>
 </html>

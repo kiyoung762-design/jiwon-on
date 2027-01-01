@@ -1,17 +1,17 @@
 /* 「정책자금백서」 서비스 워커 — 앱 껍데기(HTML·CSS·JS·아이콘·포스터)만 캐시한다.
  * 외부 공식 기관 링크와 폰트는 건드리지 않는다. */
-const CACHE = 'jiwon-on-shell-v1.2.0';
+const CACHE = 'jiwon-on-shell-v1.2.1';
 const FILES = [
   './',
   './index.html',
   './privacy.html',
-  './css/app.css?v=1.2.0',
-  './js/data.js?v=1.2.0',
-  './js/data-startup.js?v=1.2.0',
-  './js/engine.js?v=1.2.0',
-  './js/app.js?v=1.2.0',
+  './css/app.css?v=1.2.1',
+  './js/data.js?v=1.2.1',
+  './js/data-startup.js?v=1.2.1',
+  './js/engine.js?v=1.2.1',
+  './js/app.js?v=1.2.1',
   './manifest.json',
-  './assets/jiwonon_hero_poster.jpg',
+  './assets/story_broker_smile_poster.jpg',
   './icons/icon.svg',
   './icons/favicon-32.png',
   './icons/icon-16.png',
@@ -55,7 +55,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  /* 히어로 영상은 첫 요청 뒤 런타임 캐시에 넣어 오프라인에서도 재생되게 한다 */
+  /* 홈 전면 드라마 영상(story_broker_smile_10s.mp4)은 첫 요청 뒤 런타임 캐시에 넣어 오프라인에서도 재생되게 한다 */
   e.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

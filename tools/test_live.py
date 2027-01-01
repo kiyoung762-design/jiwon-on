@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""「정책자금백서」 v1.2.0 라이브(Pages) 검증 — https://kiyoung762-design.github.io/jiwon-on/
-스크린샷: /workspace/downloads/jiwonon_v120_live_home_390.png, jiwonon_v120_live_startup_390.png,
+"""「정책자금백서」 v1.2.1 라이브(Pages) 검증 — https://kiyoung762-design.github.io/jiwon-on/
+스크린샷: /workspace/downloads/jiwonon_v121_live_home_390.png, jiwonon_v121_live_startup_390.png,
          /workspace/downloads/jiwonon_live_home_390.png, jiwonon_live_match_390.png
 결과: tools/live-result.json
 """
@@ -51,26 +51,30 @@ def main():
         ck("라이브: 제목 정책자금백서", BRAND in page.title(), page.title())
         ck("라이브: 옛 브랜드 0건", OLD_BRAND not in page.content())
         n = page.evaluate("window.JIWON_DATA && window.JIWON_DATA.programs.length")
-        ck("라이브: 데이터 280건 이상 로드 (v1.2.0)", n >= 280, n)
+        ck("라이브: 데이터 280건 이상 로드 (v1.2.1)", n >= 280, n)
         ck("라이브: 카운트 표시", page.inner_text("#statCount") == str(n), page.inner_text("#statCount"))
         ck("라이브: 전 건 period/amount/easyDesc", page.evaluate("() => window.JIWON_DATA.programs.every(p=>p.period && p.amount && p.easyDesc)"))
         ck("라이브: 전 건 track 부여", page.evaluate("() => window.JIWON_DATA.programs.every(p=>['existing','startup','both'].includes(p.track))"))
         ck("라이브: 중복 id 0건", page.evaluate("() => { const ids=window.JIWON_DATA.programs.map(p=>p.id); return new Set(ids).size === ids.length; }"))
-        ck("라이브: 캐시 버전 v1.2.0", page.evaluate("() => [...document.scripts].some(s=>s.src.indexOf('v=1.2.0')!==-1)"))
+        ck("라이브: 캐시 버전 v1.2.1", page.evaluate("() => [...document.scripts].some(s=>s.src.indexOf('v=1.2.1')!==-1) && [...document.styleSheets].some(s=>(s.href||'').indexOf('v=1.2.1')!==-1)"))
         body = page.inner_text("body")
         ck("라이브: © DAONSOFT", "© DAONSOFT" in body)
         ck("라이브: 금지 문구 0건", BAD_WORD not in body)
         ck("라이브: 유형 타일 8", page.locator("#typeGrid .type-tile").count() == 8)
         h1 = page.inner_text(".hero h1")
         ck("라이브: 히어로 확정 헤드라인", ("몰라서 못 받던 정책자금" in h1) and ("직접 찾으세요" in h1), h1)
-        vid = page.evaluate("""() => { const v=document.querySelector('.hero-video'); if(!v) return null;
-            return {w:v.videoWidth,h:v.videoHeight,rs:v.readyState,paused:v.paused,muted:v.muted,loop:v.loop,inline:v.hasAttribute('playsinline')}; }""")
-        ck("라이브: 히어로 영상 720×960 로드", bool(vid) and vid["w"] == 720 and vid["h"] == 960 and vid["rs"] >= 2, vid)
+        vid = page.evaluate("""() => { const v=document.querySelector('.story-video'); if(!v) return null;
+            return {w:v.videoWidth,h:v.videoHeight,rs:v.readyState,paused:v.paused,muted:v.muted,loop:v.loop,inline:v.hasAttribute('playsinline'),
+                    poster:v.getAttribute('poster'), src:(v.querySelector('source')||{}).getAttribute ? v.querySelector('source').getAttribute('src') : ''}; }""")
+        ck("라이브: 홈 전면 드라마 영상 1280×720 로드", bool(vid) and vid["w"] == 1280 and vid["h"] == 720 and vid["rs"] >= 2, vid)
         ck("라이브: 영상 muted·loop·playsinline·재생", bool(vid) and vid["muted"] and vid["loop"] and vid["inline"] and vid["paused"] is False, vid)
+        ck("라이브: 영상 소스·포스터", bool(vid) and vid["src"] == "assets/story_broker_smile_10s.mp4" and vid["poster"] == "assets/story_broker_smile_poster.jpg", vid)
+        ck("라이브: 영상 캡션", page.inner_text(".story-caption").strip() == "브로커 없이, 직접 찾는 순간", page.inner_text(".story-caption"))
+        ck("라이브: 옛 히어로 배경 영상 제거", page.locator(".hero-video").count() == 0)
         ck("라이브: 2대 트랙 카드 2개", page.locator("#trackPick .track-card").count() == 2)
         ck("라이브: 트랙 건수 표시", page.inner_text("#trackCountExisting").isdigit() and page.inner_text("#trackCountStartup").isdigit(),
            (page.inner_text("#trackCountExisting"), page.inner_text("#trackCountStartup")))
-        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v120_live_home_390.png"))
+        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v121_live_home_390.png"))
         page.screenshot(path=os.path.join(SHOTS, "jiwonon_live_home_390.png"))
 
         # 2대 트랙 카드 → 창업 트랙 전체 제도
@@ -81,7 +85,7 @@ def main():
         ck("라이브: 창업 단계 칩 7개", page.locator("#allStageFilters .fchip").count() == 7, page.locator("#allStageFilters .fchip").count())
         st_count = page.inner_text("#allCount")
         ck("라이브: 창업 트랙 건수 표시", "창업 트랙" in st_count and "건" in st_count, st_count)
-        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v120_live_startup_390.png"))
+        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v121_live_startup_390.png"))
         page.locator('#allStageFilters .fchip[data-fs="early"]').click()
         page.wait_for_timeout(500)
         ck("라이브: 창업 단계(초기 3년↓) 필터", "건" in page.inner_text("#allCount") and page.locator("#allList .result-card").count() >= 5,
@@ -187,7 +191,7 @@ def main():
         base = URL.rstrip("/") + "/"
         for f in ["index.html", "privacy.html", "css/app.css", "js/data.js", "js/data-startup.js", "js/engine.js", "js/app.js",
                   "manifest.json", "sw.js", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
-                  "assets/jiwonon_hero_10s.mp4", "assets/jiwonon_hero_poster.jpg"]:
+                  "assets/story_broker_smile_10s.mp4", "assets/story_broker_smile_poster.jpg"]:
             rr = page.request.get(base + f)
             ck("라이브 자산 200: " + f, rr.status == 200, rr.status)
         man = page.request.get(base + "manifest.json").json()
@@ -202,9 +206,9 @@ def main():
     ok = sum(1 for c in checks if c["ok"])
     total = len(checks)
     with open(os.path.join(ROOT, "tools", "live-result.json"), "w", encoding="utf-8") as f:
-        json.dump({"app": BRAND, "version": "1.2.0", "url": URL, "total": total, "passed": ok, "failed": total - ok, "checks": checks},
+        json.dump({"app": BRAND, "version": "1.2.1", "url": URL, "total": total, "passed": ok, "failed": total - ok, "checks": checks},
                   f, ensure_ascii=False, indent=2)
-    print(f"\n=== {BRAND} v1.2.0 라이브 검증: {ok}/{total} PASS, {total-ok} FAIL ===")
+    print(f"\n=== {BRAND} v1.2.1 라이브 검증: {ok}/{total} PASS, {total-ok} FAIL ===")
     for c in checks:
         if not c["ok"]:
             print(" FAIL:", c["name"], "|", c["detail"])

@@ -1,8 +1,8 @@
 {
   "app": "정책자금백서",
-  "version": "1.2.0",
-  "total": 196,
-  "passed": 196,
+  "version": "1.2.1",
+  "total": 199,
+  "passed": 199,
   "failed": 0,
   "checks": [
     {
@@ -16,7 +16,7 @@
       "detail": ""
     },
     {
-      "name": "홈: 데이터 280건 이상 (v1.2.0 창업 트랙)",
+      "name": "홈: 데이터 280건 이상 (v1.2.1)",
       "ok": true,
       "detail": "288"
     },
@@ -101,42 +101,57 @@
       "detail": "{'wb': 'keep-all', 'ow': 'break-word'}"
     },
     {
-      "name": "히어로: 배경 영상 요소 존재",
+      "name": "홈 전면: 드라마 영상 요소 존재(.story-video)",
       "ok": true,
-      "detail": "{'w': 720, 'h': 960, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'autoplay': True, 'poster': 'assets/jiwonon_hero_poster.jpg', 'src': 'assets/jiwonon_hero_10s.mp4', 'z': '0'"
+      "detail": "{'w': 1280, 'h': 720, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'autoplay': True, 'poster': 'assets/story_broker_smile_poster.jpg', 'src': 'assets/story_broker_smile_10s.m"
     },
     {
-      "name": "히어로: 영상 720×960 로드(videoWidth>0)",
+      "name": "홈 전면: 영상 1280×720 16:9 로드",
       "ok": true,
-      "detail": "{'w': 720, 'h': 960, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'autoplay': True, 'poster': 'assets/jiwonon_hero_poster.jpg', 'src': 'assets/jiwonon_hero_10s.mp4', 'z': '0'"
+      "detail": "{'w': 1280, 'h': 720, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'autoplay': True, 'poster': 'assets/story_broker_smile_poster.jpg', 'src': 'assets/story_broker_smile_10s.m"
     },
     {
-      "name": "히어로: 영상 muted·loop·playsinline·autoplay",
+      "name": "홈 전면: 영상 muted·loop·playsinline·autoplay",
       "ok": true,
-      "detail": "{'w': 720, 'h': 960, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'autoplay': True, 'poster': 'assets/jiwonon_hero_poster.jpg', 'src': 'assets/jiwonon_hero_10s.mp4', 'z': '0'"
+      "detail": "{'w': 1280, 'h': 720, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'autoplay': True, 'poster': 'assets/story_broker_smile_poster.jpg', 'src': 'assets/story_broker_smile_10s.m"
     },
     {
-      "name": "히어로: 영상 poster 지정",
+      "name": "홈 전면: 영상 poster 지정",
       "ok": true,
-      "detail": "assets/jiwonon_hero_poster.jpg"
+      "detail": "assets/story_broker_smile_poster.jpg"
     },
     {
-      "name": "히어로: 영상 재생 중(paused=false)",
+      "name": "홈 전면: 영상 소스 story_broker_smile_10s.mp4",
       "ok": true,
-      "detail": "{'w': 720, 'h': 960, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'autoplay': True, 'poster': 'assets/jiwonon_hero_poster.jpg', 'src': 'assets/jiwonon_hero_10s.mp4', 'z': '0'"
+      "detail": "assets/story_broker_smile_10s.mp4"
     },
     {
-      "name": "히어로: 스크림 오버레이",
+      "name": "홈 전면: 영상 재생 중(paused=false)",
+      "ok": true,
+      "detail": "{'w': 1280, 'h': 720, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'autoplay': True, 'poster': 'assets/story_broker_smile_poster.jpg', 'src': 'assets/story_broker_smile_10s.m"
+    },
+    {
+      "name": "홈 전면: 프레임 16:9 비율",
+      "ok": true,
+      "detail": "(358, 201.375)"
+    },
+    {
+      "name": "홈 전면: 캡션 1줄",
+      "ok": true,
+      "detail": "브로커 없이, 직접 찾는 순간"
+    },
+    {
+      "name": "홈 전면: 히어로 배경 영상 제거(가벼움)",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "히어로: 포스터 배경 레이어",
+      "name": "홈 전면: 영상 프레임이 히어로보다 위",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "히어로: 포스터 이미지 로드",
+      "name": "홈 전면: 포스터 이미지 로드",
       "ok": true,
       "detail": ""
     },
@@ -811,12 +826,12 @@
       "detail": "200"
     },
     {
-      "name": "PWA: assets/jiwonon_hero_10s.mp4 200",
+      "name": "PWA: assets/story_broker_smile_10s.mp4 200",
       "ok": true,
       "detail": "200"
     },
     {
-      "name": "PWA: assets/jiwonon_hero_poster.jpg 200",
+      "name": "PWA: assets/story_broker_smile_poster.jpg 200",
       "ok": true,
       "detail": "200"
     },
@@ -866,12 +881,12 @@
       "detail": ""
     },
     {
-      "name": "PWA: 서비스워커 캐시 v1.2.0",
+      "name": "PWA: 서비스워커 캐시 v1.2.1",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "PWA: 자산 버전 ?v=1.2.0",
+      "name": "PWA: 자산 버전 ?v=1.2.1",
       "ok": true,
       "detail": ""
     },
@@ -931,9 +946,9 @@
       "detail": ""
     },
     {
-      "name": "360: 히어로 영상 로드",
+      "name": "360: 홈 전면 드라마 영상 로드",
       "ok": true,
-      "detail": "720"
+      "detail": "1280"
     },
     {
       "name": "360: 창업 전체 화면 가로 넘침 없음",

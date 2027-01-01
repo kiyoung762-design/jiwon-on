@@ -7,8 +7,8 @@
 - 라이브: https://kiyoung762-design.github.io/jiwon-on/
 - 확인일: **2027-01-02** (모든 데이터는 정부·공공기관 공식 공고 원문 기준)
 - © DAONSOFT
-- 버전: **v1.2.0** — 🚀 **창업 지원 트랙 대추가 + 투트랙(Dual-Track) 구조 + 「정책자금백서」 리브랜딩 + 📘 펼친 책 골드 엠블럼 + 히어로 실사 영상**
-  (226건 → **288건**, 창업 신규 62건 = 창업 지원사업 43 + 창조경제혁신센터 19)
+- 버전: **v1.2.1** — 🎬 **홈 전면 10초 실사 드라마 영상(브로커에 시달리다 → 정책자금백서를 보고 웃는 사장님) + 16:9 시네마틱 프레임 + 골드 헤어라인 + 히어로 딥 네이비 그라데이션 경량화**
+  (v1.2.0: 226건 → **288건**, 창업 신규 62건 = 창업 지원사업 43 + 창조경제혁신센터 19)
 
 ---
 
@@ -45,10 +45,11 @@
 | **쉬운 카드** | `신청기간`·`지원금액`(딥네이비+로열골드 칩) · `easyDesc`(초등학생도 아는 한 줄) · 업종·단계 배지 · 따라하기 3단계 · 준비서류 체크리스트 · 어려운 말 풀이 칩 · 공고 요약 복사 |
 | **재단·기관 탭** | 16개 시도 경제진흥원·신용보증재단 34곳 + 전국 기관 8곳 + **창조경제혁신센터 19곳** = 61곳 (전화·홈페이지·주소) |
 | **브로커 피해 예방 가이드** | "성공보수 10~30% 요구는 멈춰야 할 신호", 브로커 말 vs 사실, 원터치 신고처(1357·1332·110·112), 무료 상담 번호 10개 |
-| **PWA** | `manifest.json`, `sw.js`(캐시 `jiwon-on-shell-v1.2.0`), 오프라인 캐시, 📘 펼친 책 골드 엠블럼 아이콘 |
-| **홈 히어로 영상** | `assets/jiwonon_hero_10s.mp4` (720×960 · 2.01MB · 무음 루프 · `+faststart`) + 포스터, 딥 네이비 스크림, `prefers-reduced-motion` 에서는 포스터만 |
+| **PWA** | `manifest.json`, `sw.js`(캐시 `jiwon-on-shell-v1.2.1`), 오프라인 캐시, 📘 펼친 책 골드 엠블럼 아이콘 |
+| **홈 전면 드라마 영상 (v1.2.1)** | 히어로 바로 위 독립 16:9 프레임 — `assets/story_broker_smile_10s.mp4` (1280×720 · 2.64MB · 24fps · 무음 `-an` · 무음 루프 · `+faststart`) + `story_broker_smile_poster.jpg`. 브로커·서류에 시달리던 사장님이 폰(정책자금백서)의 로열 골드 빛을 보고 활짝 웃는 10초 1컷 실사. 라운드 20px + 로열 골드 1px 헤어라인, 프레임 밖 하단 캡션 1줄 "브로커 없이, 직접 찾는 순간" (얼굴·표정 가림 0). `prefers-reduced-motion` 에서는 포스터만 |
+| **홈 히어로** | 배경 영상 제거 → 깔끔한 딥 네이비 그라데이션(폰 배터리·로딩 최적화). 옛 `jiwonon_hero_*` 자산은 미참조 레거시로 보존 |
 
-## 데이터 — 288건 (전부 공식 공고 원문 기준 · v1.2.0)
+## 데이터 — 288건 (전부 공식 공고 원문 기준 · v1.2.0 / 앱 v1.2.1)
 
 | 트랙 | 건수 | 내용 |
 |---|---|---|
@@ -95,19 +96,20 @@
   - 투트랙: 홈 2대 트랙 카드 건수(223/99), 세그먼트 3버튼, 창업 단계 칩 7, 사장님 업종 칩 12, 유형 칩 10/11, 단계 필터(예비창업) 건수, 창업·기존 트랙 상호 배제
   - 진단: 첫 단계 트랙 → 창업(업력 4·고민 6) / 사장님(업력 5·고민 9), 결과 칩·이유·트랙 배제, 상세 시트 3단계·확인일 2027-01-02·요약 복사, 즐겨찾기 유지, 자연어 2종, 빠른칩 8종, 재단 55곳+·창경센터, 브로커 가이드, PWA 자산 200, 개인정보 처리방침
 - 라이브(Pages) 검증: `tools/test_live.py` → `tools/live-result.json` (결과는 최종 보고 참조)
-- 스크린샷: `downloads/jiwonon_v120_home_390.png`, `downloads/jiwonon_v120_startup_390.png`, `downloads/jiwonon_v120_home_360.png`, `downloads/jiwonon_v120_startup_360.png`, `downloads/jiwonon_v120_match_startup_390.png`, `downloads/jiwonon_v120_regions_390.png` (+ 라이브 캡처)
+- 스크린샷: `downloads/jiwonon_v121_home_390.png`, `downloads/jiwonon_v121_startup_390.png`, `downloads/jiwonon_v121_home_360.png`, `downloads/jiwonon_v121_startup_360.png`, `downloads/jiwonon_v121_match_startup_390.png`, `downloads/jiwonon_v121_regions_390.png` (+ 라이브 캡처 `downloads/jiwonon_v121_live_home_390.png`)
+- v1.2.1 영상 검수: `downloads/story_broker_smile_contact.png` (4컷 검수 시트), 원본 `downloads/story_broker_smile_raw.mp4`
 
 ## 구조
 
 ```
-index.html          홈(히어로 영상·2대 트랙 카드)·진단·결과·전체(세그먼트)·재단·브로커·즐겨찾기 (SPA, 해시 라우팅)
+index.html          홈(전면 드라마 영상·히어로·2대 트랙 카드)·진단·결과·전체(세그먼트)·재단·브로커·즐겨찾기 (SPA, 해시 라우팅)
 privacy.html        개인정보 처리방침 (수집 0, localStorage만 사용)
-css/app.css         딥 네이비 + 로열 골드 + 아이보리 디자인 시스템 (v1.2.0 트랙·세그먼트·영상 스타일)
+css/app.css         딥 네이비 + 로열 골드 + 아이보리 디자인 시스템 (v1.2.0 트랙·세그먼트 / v1.2.1 전면 드라마 프레임 스타일)
 js/data.js          기존 226개 지원제도 데이터 (v1.1.0 원본)
 js/data-startup.js  v1.2.0: 트랙/단계 정의 + 기존 226건 track·stage + 창업 43사업 + 창조경제혁신센터 19곳 (tools/build_startup_data.py 로 생성)
 js/engine.js        투트랙 매칭 점수·이유 계산 + 자연어 키워드 해석(창업 단어 → 창업 트랙)
 js/app.js           화면 전환·마법사(트랙 우선)·세그먼트/단계 필터·즐겨찾기·상세 시트
-assets/             jiwonon_hero_10s.mp4 · jiwonon_hero_poster.jpg (홈 히어로 배경)
+assets/             story_broker_smile_10s.mp4 · story_broker_smile_poster.jpg (홈 전면 드라마 영상) / jiwonon_hero_* (v1.2.0 레거시, 미참조)
 manifest.json, sw.js, icons/   PWA (icon.svg = 📘 펼친 책 + 골드 엠블럼)
 tools/              make_icons.py · build_startup_data.py · verify_links.py · link-verification.json · test_playwright.py · test_live.py
 ```
@@ -119,7 +121,7 @@ python3 -m http.server 8793 --bind 127.0.0.1     # 저장소 루트에서
 # 브라우저: http://127.0.0.1:8793/index.html
 python3 tools/build_startup_data.py              # js/data-startup.js 재생성
 python3 tools/verify_links.py                    # 외부 링크 200 검증 → tools/link-verification.json
-python3 tools/test_playwright.py                 # Playwright 196개 검사 + 스크린샷
+python3 tools/test_playwright.py                 # Playwright 199개 검사 + 스크린샷
 ```
 
 ## 원칙

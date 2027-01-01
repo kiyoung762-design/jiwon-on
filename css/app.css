@@ -482,18 +482,30 @@ svg{display:block}
 .brand-mark{background:none;box-shadow:none;padding:0;width:38px;height:38px;border-radius:12px;overflow:visible}
 .brand-mark svg{width:100%;height:100%;display:block}
 
-/* 홈 히어로: 10초 실사 무음 영상 + 딥 네이비 스크림 */
-.hero{isolation:isolate}
+/* v1.2.1 · 홈 전면 16:9 시네마틱 드라마 영상 카드 (텍스트·가림 0, 로열 골드 1px 헤어라인) */
+.story-card{margin:0 0 12px}
+.story-frame{
+  position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;
+  border-radius:20px;border:1px solid rgba(228,198,129,.78);
+  background:#0B1B33 url('../assets/story_broker_smile_poster.jpg') center/cover no-repeat;
+  box-shadow:0 14px 30px rgba(4,10,22,.38), 0 0 0 1px rgba(11,27,51,.65), inset 0 0 0 1px rgba(255,244,214,.16);
+}
+.story-video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.story-caption{
+  margin:9px 2px 2px;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.1px;
+  color:var(--gold-deep);display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.story-caption::before,.story-caption::after{content:'';height:1px;width:22px;background:linear-gradient(90deg,transparent,rgba(201,162,75,.75))}
+.story-caption::after{background:linear-gradient(90deg,rgba(201,162,75,.75),transparent)}
+
+/* 홈 히어로: 깔끔한 딥 네이비 그라데이션 (배경 영상 제거 → 폰 배터리·로딩 최적화) */
+.hero{isolation:isolate;background:linear-gradient(150deg,#16325E 0%,#102747 44%,#0B1B33 100%)}
 .hero::after{display:none}
-.hero-poster{position:absolute;inset:0;z-index:0;background:#0B1B33 url('../assets/jiwonon_hero_poster.jpg') center/cover no-repeat}
-.hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,27,51,.84) 0%,rgba(11,27,51,.60) 38%,rgba(11,27,51,.80) 78%,rgba(11,27,51,.90) 100%)}
 .hero-inner{position:relative;z-index:2}
-.hero h1{text-shadow:0 2px 14px rgba(5,12,24,.55)}
-.hero p{color:#D6E0EF;text-shadow:0 1px 8px rgba(5,12,24,.5)}
+.hero h1{text-shadow:0 2px 14px rgba(5,12,24,.35)}
+.hero p{color:#D6E0EF}
 @media (prefers-reduced-motion: reduce){
-  .hero-video{display:none}
-  .hero-poster{display:block}
+  .story-video{display:none}
 }
 
 /* 2대 트랙 선택 카드 */

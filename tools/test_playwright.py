@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""「정책자금백서」 v1.2.0 Playwright 로컬 검증 — 390×844 · 360×740.
+"""「정책자금백서」 v1.2.1 Playwright 로컬 검증 — 390×844 · 360×740.
 
 사전: 저장소 루트에서 `python3 -m http.server 8793 --bind 127.0.0.1` 실행.
 사용: python3 tools/test_playwright.py
-스크린샷: /workspace/downloads/jiwonon_v120_home_390.png, jiwonon_v120_startup_390.png 등
+스크린샷: /workspace/downloads/jiwonon_v121_home_390.png, jiwonon_v121_startup_390.png 등
 결과: tools/test-result.json
 """
 import json
@@ -77,7 +77,7 @@ def main():
         })""")
         ck("홈: 제목 정책자금백서", BRAND in data["title"], data["title"])
         ck("홈: 옛 브랜드 0건", OLD_BRAND not in data["title"] and OLD_BRAND not in page.content())
-        ck("홈: 데이터 280건 이상 (v1.2.0 창업 트랙)", data["n"] >= 280, data["n"])
+        ck("홈: 데이터 280건 이상 (v1.2.1)", data["n"] >= 280, data["n"])
         ck("홈: 검증 카운트 표시 일치", page.inner_text("#statCount") == str(data["n"]), page.inner_text("#statCount"))
         ck("홈: 지역 16개 시도", data["regions"] == 16, data["regions"])
         ck("홈: 창업 단계 6개 정의", data["stages"] == 6, data["stages"])
@@ -102,20 +102,23 @@ def main():
         ck("히어로: 확정 부제", ("사장님도, 창업 준비 중도" in sub) and ("수수료 0원" in sub), sub)
         h1ls = page.evaluate("() => { const h=document.querySelector('.hero h1'); const cs=getComputedStyle(h); return {wb: cs.wordBreak, ow: cs.overflowWrap}; }")
         ck("히어로: 제목 keep-all(단어 단위 줄바꿈)", h1ls["wb"] == "keep-all" and h1ls["ow"] == "break-word", h1ls)
-        vid = page.evaluate("""() => { const v=document.querySelector('.hero-video'); if(!v) return null;
-            const s=v.querySelector('source');
+        vid = page.evaluate("""() => { const v=document.querySelector('.story-video'); if(!v) return null;
+            const s=v.querySelector('source'); const f=document.querySelector('.story-frame').getBoundingClientRect();
             return {w:v.videoWidth, h:v.videoHeight, rs:v.readyState, paused:v.paused, muted:v.muted, loop:v.loop,
                     inline:v.hasAttribute('playsinline'), autoplay:v.autoplay, poster:v.getAttribute('poster'),
-                    src: s ? s.getAttribute('src') : '', z:getComputedStyle(v).zIndex}; }""")
-        ck("히어로: 배경 영상 요소 존재", bool(vid), vid)
-        ck("히어로: 영상 720×960 로드(videoWidth>0)", vid and vid["w"] == 720 and vid["h"] == 960, vid)
-        ck("히어로: 영상 muted·loop·playsinline·autoplay", vid and vid["muted"] and vid["loop"] and vid["inline"] and vid["autoplay"], vid)
-        ck("히어로: 영상 poster 지정", vid and vid["poster"] == "assets/jiwonon_hero_poster.jpg", vid and vid["poster"])
-        ck("히어로: 영상 재생 중(paused=false)", vid and vid["paused"] is False and vid["rs"] >= 2, vid)
-        ck("히어로: 스크림 오버레이", page.locator(".hero-scrim").count() == 1)
-        ck("히어로: 포스터 배경 레이어", page.locator(".hero-poster").count() == 1)
-        poster_ok = page.evaluate("() => new Promise(r => { const i=new Image(); i.onload=()=>r(i.naturalWidth>0); i.onerror=()=>r(false); i.src='assets/jiwonon_hero_poster.jpg'; })")
-        ck("히어로: 포스터 이미지 로드", poster_ok)
+                    src: s ? s.getAttribute('src') : '', fw:f.width, fh:f.height}; }""")
+        ck("홈 전면: 드라마 영상 요소 존재(.story-video)", bool(vid), vid)
+        ck("홈 전면: 영상 1280×720 16:9 로드", vid and vid["w"] == 1280 and vid["h"] == 720 and vid["rs"] >= 2, vid)
+        ck("홈 전면: 영상 muted·loop·playsinline·autoplay", vid and vid["muted"] and vid["loop"] and vid["inline"] and vid["autoplay"], vid)
+        ck("홈 전면: 영상 poster 지정", vid and vid["poster"] == "assets/story_broker_smile_poster.jpg", vid and vid["poster"])
+        ck("홈 전면: 영상 소스 story_broker_smile_10s.mp4", vid and vid["src"] == "assets/story_broker_smile_10s.mp4", vid and vid["src"])
+        ck("홈 전면: 영상 재생 중(paused=false)", vid and vid["paused"] is False, vid)
+        ck("홈 전면: 프레임 16:9 비율", vid and abs(vid["fw"] / vid["fh"] - 16 / 9) < 0.04, vid and (vid["fw"], vid["fh"]))
+        ck("홈 전면: 캡션 1줄", page.inner_text(".story-caption").strip() == "브로커 없이, 직접 찾는 순간", page.inner_text(".story-caption"))
+        ck("홈 전면: 히어로 배경 영상 제거(가벼움)", page.locator(".hero-video").count() == 0)
+        ck("홈 전면: 영상 프레임이 히어로보다 위", page.evaluate("() => { const a=document.querySelector('.story-card').getBoundingClientRect(), b=document.querySelector('.hero').getBoundingClientRect(); return a.top < b.top; }"))
+        poster_ok = page.evaluate("() => new Promise(r => { const i=new Image(); i.onload=()=>r(i.naturalWidth>0); i.onerror=()=>r(false); i.src='assets/story_broker_smile_poster.jpg'; })")
+        ck("홈 전면: 포스터 이미지 로드", poster_ok)
 
         # ── 2대 트랙 카드 ──
         ck("트랙: 홈 2대 트랙 선택 카드 2개", page.locator("#trackPick .track-card").count() == 2)
@@ -129,7 +132,7 @@ def main():
         ck("트랙: 카드 문구(창업)", "예비창업" in page.inner_text('[data-track-card="startup"]') and "재창업" in page.inner_text('[data-track-card="startup"]'))
         ck("트랙: 카드마다 전체 보기+1분 진단 버튼", page.locator("#trackPick .track-go").count() == 2 and page.locator("#trackPick .track-diag").count() == 2)
 
-        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v120_home_390.png"))
+        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v121_home_390.png"))
         page.screenshot(path=os.path.join(SHOTS, "jiwonon_home_390.png"))
 
         # ── 데이터 무결성 ──
@@ -192,7 +195,7 @@ def main():
            and all(h.startswith("tel:") for h in page.evaluate("() => [...document.querySelectorAll('#allList .result-card .apply-tel')].map(a=>a.getAttribute('href'))")))
         o = overflow(page)
         ck("창업 트랙: 가로 넘침 없음", o["sw"] <= o["iw"] + 1, o)
-        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v120_startup_390.png"))
+        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v121_startup_390.png"))
 
         # 단계 칩: 예비창업
         page.locator('#allStageFilters .fchip[data-fs="pre"]').click()
@@ -334,7 +337,7 @@ def main():
         ck("진단(창업): 기존 전용 제도 제외", only_startup)
         o = overflow(page)
         ck("진단(창업): 결과 가로 넘침 없음", o["sw"] <= o["iw"] + 1, o)
-        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v120_match_startup_390.png"))
+        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v121_match_startup_390.png"))
 
         # 즐겨찾기
         page.locator("#resList .star-btn").first.click()
@@ -468,7 +471,7 @@ def main():
         ck("재단: 전남광주 → 광주·전남·빛가람 창경센터", all(x in otxt2 for x in ["광주창조경제혁신센터", "전남창조경제혁신센터", "빛가람창조경제혁신센터"]))
         o = overflow(page)
         ck("재단: 가로 넘침 없음", o["sw"] <= o["iw"] + 1, o)
-        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v120_regions_390.png"))
+        page.screenshot(path=os.path.join(SHOTS, "jiwonon_v121_regions_390.png"))
         page.locator("#orgsList .org-card [data-detail]").first.click()
         page.wait_for_timeout(250)
         ck("재단: 상세 시트 3단계", page.locator(".steps-box .steps li").count() == 3)
@@ -490,7 +493,7 @@ def main():
 
         # ── PWA 파일 ──
         rooturl = BASE.rsplit("/", 1)[0] + "/"
-        for f in ["manifest.json", "sw.js", "privacy.html", "assets/jiwonon_hero_10s.mp4", "assets/jiwonon_hero_poster.jpg",
+        for f in ["manifest.json", "sw.js", "privacy.html", "assets/story_broker_smile_10s.mp4", "assets/story_broker_smile_poster.jpg",
                   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-192-maskable.png",
                   "icons/icon-512-maskable.png", "icons/favicon-32.png", "js/data-startup.js"]:
             r = page.request.get(rooturl + f)
@@ -499,8 +502,8 @@ def main():
         ck("PWA: manifest 이름 정책자금백서", BRAND in man.get("name", "") and man.get("short_name") == BRAND, man.get("name"))
         ck("PWA: manifest 아이콘 4개", len(man.get("icons", [])) == 4)
         sw = page.request.get(rooturl + "sw.js").text()
-        ck("PWA: 서비스워커 캐시 v1.2.0", "jiwon-on-shell-v1.2.0" in sw and "data-startup.js" in sw)
-        ck("PWA: 자산 버전 ?v=1.2.0", page.evaluate("() => [...document.scripts].some(s=>s.src.indexOf('v=1.2.0')!==-1) && [...document.styleSheets].some(s=>(s.href||'').indexOf('v=1.2.0')!==-1)"))
+        ck("PWA: 서비스워커 캐시 v1.2.1", "jiwon-on-shell-v1.2.1" in sw and "data-startup.js" in sw)
+        ck("PWA: 자산 버전 ?v=1.2.1", page.evaluate("() => [...document.scripts].some(s=>s.src.indexOf('v=1.2.1')!==-1) && [...document.styleSheets].some(s=>(s.href||'').indexOf('v=1.2.1')!==-1)"))
 
         # ── 개인정보 처리방침 ──
         page.goto(rooturl + "privacy.html", wait_until="networkidle")
@@ -525,15 +528,15 @@ def main():
         ck("360: 홈 가로 넘침 없음", o["sw"] <= o["iw"] + 1, o)
         ck("360: 뷰포트 폭", o["iw"] == 360, o)
         ck("360: 2대 트랙 카드 표시", page2.locator("#trackPick .track-card").count() == 2)
-        vid2 = page2.evaluate("() => { const v=document.querySelector('.hero-video'); return v ? v.videoWidth : 0; }")
-        ck("360: 히어로 영상 로드", vid2 == 720, vid2)
-        page2.screenshot(path=os.path.join(SHOTS, "jiwonon_v120_home_360.png"))
+        vid2 = page2.evaluate("() => { const v=document.querySelector('.story-video'); return v ? v.videoWidth : 0; }")
+        ck("360: 홈 전면 드라마 영상 로드", vid2 == 1280, vid2)
+        page2.screenshot(path=os.path.join(SHOTS, "jiwonon_v121_home_360.png"))
 
         page2.locator('#trackPick [data-track-go="startup"]').click()
         page2.wait_for_timeout(400)
         o = overflow(page2)
         ck("360: 창업 전체 화면 가로 넘침 없음", o["sw"] <= o["iw"] + 1, o)
-        page2.screenshot(path=os.path.join(SHOTS, "jiwonon_v120_startup_360.png"))
+        page2.screenshot(path=os.path.join(SHOTS, "jiwonon_v121_startup_360.png"))
 
         # 360: 사장님 트랙 진단 (서울 / 폐업 / 폐업·재기)
         page2.click('.nav-item[data-nav="diagnose"]')
@@ -578,7 +581,7 @@ def main():
 
     ok = sum(1 for c in checks if c["ok"])
     total = len(checks)
-    res = {"app": BRAND, "version": "1.2.0", "total": total, "passed": ok, "failed": total - ok, "checks": checks}
+    res = {"app": BRAND, "version": "1.2.1", "total": total, "passed": ok, "failed": total - ok, "checks": checks}
     with open(os.path.join(ROOT, "tools", "test-result.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2)
     print(f"\n=== {BRAND} 로컬 테스트: {ok}/{total} PASS, {total-ok} FAIL ===")
