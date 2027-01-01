@@ -1,9 +1,9 @@
 {
   "app": "정책자금백서",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "url": "https://kiyoung762-design.github.io/jiwon-on/",
-  "total": 61,
-  "passed": 61,
+  "total": 64,
+  "passed": 64,
   "failed": 0,
   "checks": [
     {
@@ -22,7 +22,7 @@
       "detail": ""
     },
     {
-      "name": "라이브: 데이터 280건 이상 로드 (v1.2.0)",
+      "name": "라이브: 데이터 280건 이상 로드 (v1.2.1)",
       "ok": true,
       "detail": "288"
     },
@@ -47,7 +47,7 @@
       "detail": ""
     },
     {
-      "name": "라이브: 캐시 버전 v1.2.0",
+      "name": "라이브: 캐시 버전 v1.2.1",
       "ok": true,
       "detail": ""
     },
@@ -72,14 +72,29 @@
       "detail": "몰라서 못 받던 정책자금,\n이제 브로커 없이\n직접 찾으세요."
     },
     {
-      "name": "라이브: 히어로 영상 720×960 로드",
+      "name": "라이브: 홈 전면 드라마 영상 1280×720 로드",
       "ok": true,
-      "detail": "{'w': 720, 'h': 960, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True}"
+      "detail": "{'w': 1280, 'h': 720, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'poster': 'assets/story_broker_smile_poster.jpg', 'src': 'assets/story_broker_smile_10s.mp4'}"
     },
     {
       "name": "라이브: 영상 muted·loop·playsinline·재생",
       "ok": true,
-      "detail": "{'w': 720, 'h': 960, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True}"
+      "detail": "{'w': 1280, 'h': 720, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'poster': 'assets/story_broker_smile_poster.jpg', 'src': 'assets/story_broker_smile_10s.mp4'}"
+    },
+    {
+      "name": "라이브: 영상 소스·포스터",
+      "ok": true,
+      "detail": "{'w': 1280, 'h': 720, 'rs': 4, 'paused': False, 'muted': True, 'loop': True, 'inline': True, 'poster': 'assets/story_broker_smile_poster.jpg', 'src': 'assets/story_broker_smile_10s.mp4'}"
+    },
+    {
+      "name": "라이브: 영상 캡션",
+      "ok": true,
+      "detail": "브로커 없이, 직접 찾는 순간"
+    },
+    {
+      "name": "라이브: 옛 히어로 배경 영상 제거",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "라이브: 2대 트랙 카드 2개",
@@ -282,12 +297,12 @@
       "detail": "200"
     },
     {
-      "name": "라이브 자산 200: assets/jiwonon_hero_10s.mp4",
+      "name": "라이브 자산 200: assets/story_broker_smile_10s.mp4",
       "ok": true,
       "detail": "200"
     },
     {
-      "name": "라이브 자산 200: assets/jiwonon_hero_poster.jpg",
+      "name": "라이브 자산 200: assets/story_broker_smile_poster.jpg",
       "ok": true,
       "detail": "200"
     },
