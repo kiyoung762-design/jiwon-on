@@ -1,7 +1,7 @@
 {
   "url": "https://kiyoung762-design.github.io/jiwon-on/",
-  "total": 27,
-  "passed": 27,
+  "total": 36,
+  "passed": 36,
   "failed": 0,
   "checks": [
     {
@@ -15,14 +15,29 @@
       "detail": "지원ON — 소상공인 정부지원 전수 매칭 | 브로커 0원"
     },
     {
-      "name": "라이브: 데이터 88건 로드",
+      "name": "라이브: 데이터 220건 이상 로드 (v1.1.0)",
       "ok": true,
-      "detail": "88"
+      "detail": "226"
     },
     {
       "name": "라이브: 카운트 표시",
       "ok": true,
-      "detail": "88"
+      "detail": "226"
+    },
+    {
+      "name": "라이브: 전 건에 period/amount/easyDesc",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 중복 id 0건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 캐시 버전 v1.1.0",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "라이브: © DAONSOFT",
@@ -47,7 +62,7 @@
     {
       "name": "라이브: 대출·이자 결과 1건 이상",
       "ok": true,
-      "detail": "21"
+      "detail": "29"
     },
     {
       "name": "라이브: 대환대출/이차보전 포함",
@@ -66,6 +81,36 @@
     },
     {
       "name": "라이브: 자연어 매칭 결과",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 업종 필터 전용/공통 구분",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 카드 기간·금액 칩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 따라하기 3단계",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 공고 요약 복사 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 재단·기관 화면",
+      "ok": true,
+      "detail": "42"
+    },
+    {
+      "name": "라이브: 재단 카드 tel: 링크",
       "ok": true,
       "detail": ""
     },
