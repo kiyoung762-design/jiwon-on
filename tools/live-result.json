@@ -1,0 +1,143 @@
+{
+  "url": "https://kiyoung762-design.github.io/jiwon-on/",
+  "total": 27,
+  "passed": 27,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "라이브: HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브: 제목",
+      "ok": true,
+      "detail": "지원ON — 소상공인 정부지원 전수 매칭 | 브로커 0원"
+    },
+    {
+      "name": "라이브: 데이터 88건 로드",
+      "ok": true,
+      "detail": "88"
+    },
+    {
+      "name": "라이브: 카운트 표시",
+      "ok": true,
+      "detail": "88"
+    },
+    {
+      "name": "라이브: © DAONSOFT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 금지 문구 0건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 유형 타일 8",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 결과 화면",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 대출·이자 결과 1건 이상",
+      "ok": true,
+      "detail": "21"
+    },
+    {
+      "name": "라이브: 대환대출/이차보전 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 공식 링크 https",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "name": "라이브: 상세 시트",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 자연어 매칭 결과",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브: 브로커 가이드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브 자산 200: index.html",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: privacy.html",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: css/app.css",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: js/data.js",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: js/engine.js",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: js/app.js",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: manifest.json",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: sw.js",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: icons/icon-192.png",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브 자산 200: icons/icon-512.png",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "라이브: 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "라이브: 요청 실패 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "라이브: 4xx/5xx 0",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

@@ -70,6 +70,7 @@
 - Playwright 로컬 테스트(390×844 · 360×740): **95/95 PASS** (`tools/test_playwright.py`, `tools/test-result.json`)
   - 콘솔 에러 0 · 요청 실패 0 · 로컬 4xx/5xx 0 · 가로 넘침 없음 · 서비스명 노출 문구 0 
   - 흐름: 홈 → 빠른칩 → 5단계 진단 → 결과 → 상세 시트/체크리스트 → 즐겨찾기(새로고침 유지) → 자연어 입력 → 전체 검색/필터(지역·업력) → 브로커 가이드 → PWA 파일 → 개인정보 처리방침
+- 라이브(Pages) 검증: **27/27 PASS** (`tools/test_live.py`, `tools/live-result.json`)
 - 스크린샷: `downloads/jiwonon_home_390.png`, `downloads/jiwonon_match_390.png`, `downloads/jiwonon_broker_390.png`
 
 ## 구조
