@@ -1,9 +1,9 @@
 {
   "app": "지원ON",
-  "checked_at": "2027-01-01T22:10:36+09:00",
+  "checked_at": "2027-01-01T23:00:46+09:00",
   "date_kst": "2027-01-01",
-  "total": 60,
-  "ok": 60,
+  "total": 121,
+  "ok": 121,
   "failed": 0,
   "results": [
     {
@@ -18,6 +18,13 @@
       "status": "200",
       "ok": true,
       "effective_url": "https://gbsinbo.co.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://gbsinbo.co.kr/page/10046/10002.tc?gdsNo=77&importUrl=%2Fguaranteegoods%2Fdetail.tc&pageDtlOrdrNo=1",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://gbsinbo.co.kr/page/10046/10002.tc?gdsNo=77&importUrl=%2Fguaranteegoods%2Fdetail.tc&pageDtlOrdrNo=1",
       "note": ""
     },
     {
@@ -56,45 +63,45 @@
       "note": ""
     },
     {
-      "url": "https://www.bizinfo.go.kr",
+      "url": "https://www.anyang.go.kr",
       "status": "200",
       "ok": true,
-      "effective_url": "https://www.bizinfo.go.kr/",
+      "effective_url": "https://www.anyang.go.kr/",
       "note": ""
     },
     {
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120234",
+      "url": "https://www.at.or.kr",
       "status": "200",
       "ok": true,
-      "effective_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120234",
+      "effective_url": "https://www.at.or.kr/home/apko000000/index.action",
       "note": ""
     },
     {
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128098",
+      "url": "https://www.bepa.kr",
       "status": "200",
       "ok": true,
-      "effective_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128098",
-      "note": ""
-    },
-    {
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128568",
-      "status": "200",
-      "ok": true,
-      "effective_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128568",
-      "note": ""
-    },
-    {
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599",
-      "status": "200",
-      "ok": true,
-      "effective_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599",
-      "note": ""
+      "effective_url": "https://www.bepa.kr/",
+      "note": "ok (체인 만료 사이트: -k 재확인)"
     },
     {
       "url": "https://www.busansinbo.or.kr",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.busansinbo.or.kr/portal/intro.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.busansinbo.or.kr/portal/board/post/list.do?bcIdx=623&mid=0103010000",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.busansinbo.or.kr/portal/board/post/list.do?bcIdx=623&mid=0103010000",
+      "note": ""
+    },
+    {
+      "url": "https://www.cba.ne.kr/home/main.php",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.cba.ne.kr/home/main.php",
       "note": ""
     },
     {
@@ -105,10 +112,87 @@
       "note": ""
     },
     {
+      "url": "https://www.cepa.or.kr/main/main.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.cepa.or.kr/main/main.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.changwon.go.kr/cwportal/main.web",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.changwon.go.kr/cwportal/main.web",
+      "note": ""
+    },
+    {
+      "url": "https://www.chuncheon.go.kr/cityhall/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.chuncheon.go.kr/cityhall/",
+      "note": ""
+    },
+    {
+      "url": "https://www.chungbuk.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.chungbuk.go.kr/www/index.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.chungju.go.kr/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.chungju.go.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.cnsinbo.co.kr",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.cnsinbo.co.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.cnsinbo.co.kr/sub/info.do?m=0204&page=0204&program=product-41ae53e66b&s=cnsinbo",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.cnsinbo.co.kr/sub/info.do?m=0204&page=0204&program=product-41ae53e66b&s=cnsinbo",
+      "note": ""
+    },
+    {
+      "url": "https://www.daegu.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.daegu.go.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.daejeon.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.daejeon.go.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.danyang.go.kr/dy21/1",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.danyang.go.kr/dy21/1",
+      "note": ""
+    },
+    {
+      "url": "https://www.djbea.or.kr/mps/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.djbea.or.kr/mps/",
+      "note": ""
+    },
+    {
+      "url": "https://www.dtmsa.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.dtmsa.or.kr/",
       "note": ""
     },
     {
@@ -119,10 +203,31 @@
       "note": ""
     },
     {
+      "url": "https://www.gcgf.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gcgf.or.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.gcgf.or.kr/",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.gcgf.or.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.gcgf.or.kr/gcgf/cm/conts/contsView.do?contsId=1041&mi=1079",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gcgf.or.kr/gcgf/cm/conts/contsView.do?contsId=1041&mi=1079",
+      "note": ""
+    },
+    {
+      "url": "https://www.gepa.kr/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gepa.kr/",
       "note": ""
     },
     {
@@ -133,6 +238,41 @@
       "note": ""
     },
     {
+      "url": "https://www.geumcheon.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.geumcheon.go.kr:443/intro.html",
+      "note": ""
+    },
+    {
+      "url": "https://www.gg.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gg.go.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.giba.or.kr/front",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.giba.or.kr/front",
+      "note": ""
+    },
+    {
+      "url": "https://www.gimje.go.kr/index.gimje",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gimje.go.kr/index.gimje",
+      "note": ""
+    },
+    {
+      "url": "https://www.gjep.or.kr/main/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gjep.or.kr/main/",
+      "note": ""
+    },
+    {
       "url": "https://www.gjsinbo.or.kr",
       "status": "200",
       "ok": true,
@@ -140,10 +280,24 @@
       "note": ""
     },
     {
+      "url": "https://www.gmr.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gmr.or.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.gnsinbo.or.kr",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.gnsinbo.or.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.goesan.go.kr/www/index.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.goesan.go.kr/www/index.do",
       "note": ""
     },
     {
@@ -168,10 +322,38 @@
       "note": ""
     },
     {
+      "url": "https://www.gumi.go.kr/main.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gumi.go.kr/main.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.gwanak.go.kr/site/gwanak/main.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gwanak.go.kr/site/gwanak/main.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.gwep.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.gwep.or.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.gwsinbo.or.kr/",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.gwsinbo.or.kr/main/intro.php",
+      "note": ""
+    },
+    {
+      "url": "https://www.hanam.go.kr/intro_new.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.hanam.go.kr/intro_new.do",
       "note": ""
     },
     {
@@ -182,6 +364,13 @@
       "note": ""
     },
     {
+      "url": "https://www.hrdkorea.or.kr/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.hrdkorea.or.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.icsinbo.or.kr",
       "status": "200",
       "ok": true,
@@ -189,10 +378,59 @@
       "note": ""
     },
     {
+      "url": "https://www.imsil.go.kr/index.imsil",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.imsil.go.kr/index.imsil",
+      "note": ""
+    },
+    {
+      "url": "https://www.incheon.go.kr/eco/ECO030201",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.incheon.go.kr/eco/ECO030201",
+      "note": ""
+    },
+    {
+      "url": "https://www.insupport.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.insupport.or.kr/main/",
+      "note": ""
+    },
+    {
+      "url": "https://www.jba.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.jba.or.kr/m/",
+      "note": ""
+    },
+    {
       "url": "https://www.jbcredit.or.kr",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.jbcredit.or.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.jbcredit.or.kr/site/main.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.jbcredit.or.kr/site/main.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.jeonbuk.go.kr/index.jeonbuk",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.jeonbuk.go.kr/index.jeonbuk",
+      "note": ""
+    },
+    {
+      "url": "https://www.jeonnam.go.kr/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.jeonnam.go.kr/",
       "note": ""
     },
     {
@@ -231,6 +469,27 @@
       "note": ""
     },
     {
+      "url": "https://www.kipo.go.kr/ko/MainApp.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kipo.go.kr/ko/MainApp.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.klac.or.kr/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.klac.or.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.kocca.kr/kocca/main.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kocca.kr/kocca/main.do",
+      "note": ""
+    },
+    {
       "url": "https://www.kodit.or.kr",
       "status": "200",
       "ok": true,
@@ -266,10 +525,38 @@
       "note": ""
     },
     {
+      "url": "https://www.kotra.or.kr/index.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kotra.or.kr/index.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.moel.go.kr/index.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.moel.go.kr/index.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.mokpo.go.kr/www",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.mokpo.go.kr/www",
+      "note": ""
+    },
+    {
       "url": "https://www.mss.go.kr",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.mss.go.kr/site/smba/main.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.muju.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.muju.go.kr/index.9is?contentUid=4028a6d28a8bff23018c336c49950e70",
       "note": ""
     },
     {
@@ -294,10 +581,38 @@
       "note": ""
     },
     {
+      "url": "https://www.pohang.go.kr/main.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.pohang.go.kr/main.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.pyeongtaek.go.kr/main.do",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.pyeongtaek.go.kr/main.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.sba.seoul.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.sba.seoul.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.sbiz24.kr",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.sbiz24.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.semas.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.semas.or.kr/",
       "note": ""
     },
     {
@@ -329,6 +644,20 @@
       "note": ""
     },
     {
+      "url": "https://www.semas.or.kr/web/SUP01/SUP0112/SUP011203.kmdc",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.semas.or.kr/web/SUP01/SUP0112/SUP011203.kmdc",
+      "note": ""
+    },
+    {
+      "url": "https://www.semas.or.kr/web/SUP01/SUP0112/SUP011210.kmdc",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.semas.or.kr/web/SUP01/SUP0112/SUP011210.kmdc",
+      "note": ""
+    },
+    {
       "url": "https://www.semas.or.kr/web/SUP01/SUP0117/SUP011701.kmdc",
       "status": "200",
       "ok": true,
@@ -357,6 +686,13 @@
       "note": ""
     },
     {
+      "url": "https://www.semas.or.kr/web/SUP01/SUP0120/SUP012001.kmdc",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.semas.or.kr/web/SUP01/SUP0120/SUP012001.kmdc",
+      "note": ""
+    },
+    {
       "url": "https://www.semas.or.kr/web/SUP01/SUP0122/SUP012201.kmdc",
       "status": "200",
       "ok": true,
@@ -371,10 +707,31 @@
       "note": ""
     },
     {
+      "url": "https://www.semas.or.kr/web/SUP01/SUP0125/SUP012500.kmdc",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.semas.or.kr/web/SUP01/SUP0125/SUP012500.kmdc",
+      "note": ""
+    },
+    {
+      "url": "https://www.semas.or.kr/web/SUP01/SUP0125/SUP012508.kmdc",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.semas.or.kr/web/SUP01/SUP0125/SUP012508.kmdc",
+      "note": ""
+    },
+    {
       "url": "https://www.semas.or.kr/web/SUP01/SUP015001.kmdc",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.semas.or.kr/web/SUP01/SUP015001.kmdc",
+      "note": ""
+    },
+    {
+      "url": "https://www.seoul.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.seoul.go.kr/",
       "note": ""
     },
     {
@@ -385,6 +742,13 @@
       "note": ""
     },
     {
+      "url": "https://www.sjepa.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.sjepa.or.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.sjsinbo.or.kr",
       "status": "200",
       "ok": true,
@@ -392,10 +756,52 @@
       "note": ""
     },
     {
+      "url": "https://www.sjsinbo.or.kr/sub0104/view",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.sjsinbo.or.kr/sub0104/view",
+      "note": ""
+    },
+    {
+      "url": "https://www.suwon.go.kr/index.jsp",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.suwon.go.kr/index.jsp",
+      "note": ""
+    },
+    {
+      "url": "https://www.taebaek.go.kr/intro.jsp",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.taebaek.go.kr/intro.jsp",
+      "note": ""
+    },
+    {
+      "url": "https://www.ubpi.or.kr/main/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.ubpi.or.kr/main/",
+      "note": ""
+    },
+    {
+      "url": "https://www.ulsannamgu.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.ulsannamgu.go.kr/easyMain/mainPage.do",
+      "note": ""
+    },
+    {
       "url": "https://www.ulsanshinbo.co.kr",
       "status": "200",
       "ok": true,
       "effective_url": "https://www.ulsanshinbo.co.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.ulsanshinbo.co.kr/02_sinbo/?mcode=0402040400",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.ulsanshinbo.co.kr/02_sinbo/?mcode=0402040400",
       "note": ""
     },
     {
@@ -424,6 +830,27 @@
       "status": "200",
       "ok": true,
       "effective_url": "https://m.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
+      "note": ""
+    },
+    {
+      "url": "https://www.yangyang.go.kr/covid/intro.html",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.yangyang.go.kr/covid/intro.html",
+      "note": ""
+    },
+    {
+      "url": "https://www.yeosu.go.kr/",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.yeosu.go.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.yuseong.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.yuseong.go.kr/",
       "note": ""
     }
   ]

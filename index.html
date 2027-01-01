@@ -18,7 +18,7 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/app.css?v=1.0.0">
+<link rel="stylesheet" href="css/app.css?v=1.1.0">
 </head>
 <body>
 <div class="app-shell">
@@ -69,6 +69,14 @@
         <span>
           <b>컨설팅·성공보수 10~30%를 요구하나요?</b>
           <span>대부분은 무료로 혼자 신청할 수 있습니다. 불법 브로커 신고처와 무료 상담 번호를 확인하세요.</span>
+        </span>
+      </button>
+
+      <button type="button" class="orgs-banner" id="homeOrgsBtn" style="width:100%;text-align:left">
+        <span class="ico" aria-hidden="true">🏢</span>
+        <span>
+          <b>내 동네 재단·기관 전화번호 찾기</b>
+          <span>16개 시도 경제진흥원·신용보증재단·소진공·법률구조공단까지 — 전화·홈페이지·주소를 한 번에.</span>
         </span>
       </button>
 
@@ -182,6 +190,8 @@
           <input type="search" id="allSearch" placeholder="제도명·기관·내용 검색 (예: 점포철거, 노란우산)" aria-label="지원제도 검색">
         </div>
         <div class="filter-row" id="allTypeFilters" aria-label="유형 필터"></div>
+        <div class="filter-label">업종별로 찾기</div>
+        <div class="filter-row" id="allIndFilters" aria-label="업종 필터"></div>
         <div class="list-sort">
           <select id="allRegion" aria-label="지역 필터"></select>
           <select id="allTenure" aria-label="업력 필터"></select>
@@ -190,6 +200,17 @@
       </div>
       <div class="list-wrap" id="allList"></div>
       <div class="more-wrap" id="allMoreWrap"></div>
+    </section>
+
+    <!-- ══════════ 재단·기관 ══════════ -->
+    <section id="view-orgs" class="view" hidden aria-label="내 동네 재단·기관">
+      <div class="section-head" style="margin-top:4px">
+        <h2 class="section-title">내 동네 재단·기관</h2>
+        <span class="small muted" id="orgsCount"></span>
+      </div>
+      <p class="res-summary" style="margin-top:6px">지역을 고르면 우리 동네 경제진흥원·신용보증재단 전화번호와 홈페이지·주소를 바로 볼 수 있습니다. 전화 버튼을 누르면 바로 연결됩니다.</p>
+      <div class="filter-row" id="orgsChips" aria-label="지역 선택"></div>
+      <div class="list-wrap" id="orgsList"></div>
     </section>
 
     <!-- ══════════ 브로커 가이드 ══════════ -->
@@ -294,6 +315,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9L3.5 9.7l5.9-.8L12 3.5z"/></svg>
       <span>저장</span>
     </button>
+    <button type="button" class="nav-item" data-nav="orgs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 11h.01M15 11h.01"/></svg>
+      <span>재단</span>
+    </button>
     <button type="button" class="nav-item" data-nav="broker">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
       <span>브로커</span>
@@ -304,8 +329,8 @@
 <div id="sheetRoot"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=1.0.0"></script>
-<script src="js/engine.js?v=1.0.0"></script>
-<script src="js/app.js?v=1.0.0"></script>
+<script src="js/data.js?v=1.1.0"></script>
+<script src="js/engine.js?v=1.1.0"></script>
+<script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

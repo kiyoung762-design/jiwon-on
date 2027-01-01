@@ -46,8 +46,11 @@ def main():
         ck("라이브: HTTP 200", r.status == 200, r.status)
         ck("라이브: 제목", "지원ON" in page.title(), page.title())
         n = page.evaluate("window.JIWON_DATA && window.JIWON_DATA.programs.length")
-        ck("라이브: 데이터 88건 로드", n == 88, n)
-        ck("라이브: 카운트 표시", page.inner_text("#statCount") == "88", page.inner_text("#statCount"))
+        ck("라이브: 데이터 220건 이상 로드 (v1.1.0)", n >= 220, n)
+        ck("라이브: 카운트 표시", page.inner_text("#statCount") == str(n), page.inner_text("#statCount"))
+        ck("라이브: 전 건에 period/amount/easyDesc", page.evaluate("() => window.JIWON_DATA.programs.every(p=>p.period && p.amount && p.easyDesc)"))
+        ck("라이브: 중복 id 0건", page.evaluate("() => { const ids=window.JIWON_DATA.programs.map(p=>p.id); return new Set(ids).size === ids.length; }"))
+        ck("라이브: 캐시 버전 v1.1.0", page.evaluate("() => [...document.scripts].some(s=>s.src.indexOf('v=1.1.0')!==-1)"))
         body = page.inner_text("body")
         ck("라이브: © DAONSOFT", "© DAONSOFT" in body)
         ck("라이브: 금지 문구 0건", "\ud53c\ud074" not in body)
@@ -80,6 +83,29 @@ def main():
         page.click("#nlBtn")
         page.wait_for_timeout(500)
         ck("라이브: 자연어 매칭 결과", page.is_visible("#view-results") and int(page.inner_text("#resCount")) >= 5)
+
+        # v1.1.0: 전체 → 업종 필터
+        page.click('.nav-item[data-nav="all"]')
+        page.wait_for_timeout(400)
+        page.locator('#allIndFilters .fchip[data-fi="food"]').click()
+        page.wait_for_timeout(400)
+        ck("라이브: 업종 필터 전용/공통 구분", page.locator("#allList .group-head").count() == 2)
+        ck("라이브: 카드 기간·금액 칩", page.locator("#allList .result-card .ki").count() >= 10)
+        page.locator('#allIndFilters .fchip[data-fi=""]').click()
+        page.wait_for_timeout(300)
+        page.locator("#allList .result-card >> nth=0 >> [data-detail]").click()
+        page.wait_for_timeout(400)
+        ck("라이브: 따라하기 3단계", page.locator(".steps-box .steps li").count() == 3)
+        ck("라이브: 공고 요약 복사 버튼", page.locator("#sheetCopy").count() == 1)
+        page.click("#sheetClose")
+        page.wait_for_timeout(250)
+
+        # v1.1.0: 재단·기관
+        page.click('.nav-item[data-nav="orgs"]')
+        page.wait_for_timeout(400)
+        ck("라이브: 재단·기관 화면", page.is_visible("#view-orgs") and page.locator("#orgsList .org-card").count() >= 40, page.locator("#orgsList .org-card").count())
+        ck("라이브: 재단 카드 tel: 링크", all(h.startswith("tel:") for h in page.evaluate("() => [...document.querySelectorAll('#orgsList .apply-tel')].map(a=>a.getAttribute('href'))")))
+        page.screenshot(path=os.path.join(SHOTS, "jiwonon_live_regions_390.png"))
 
         # 브로커
         page.click('.nav-item[data-nav="broker"]')

@@ -1,14 +1,14 @@
 /* 「지원ON」 서비스 워커 — 앱 껍데기(HTML·CSS·JS·아이콘)만 캐시한다.
  * 외부 공식 기관 링크와 폰트는 건드리지 않는다. */
-const CACHE = 'jiwon-on-shell-v1.0.0';
+const CACHE = 'jiwon-on-shell-v1.1.0';
 const FILES = [
   './',
   './index.html',
   './privacy.html',
-  './css/app.css?v=1.0.0',
-  './js/data.js?v=1.0.0',
-  './js/engine.js?v=1.0.0',
-  './js/app.js?v=1.0.0',
+  './css/app.css?v=1.1.0',
+  './js/data.js?v=1.1.0',
+  './js/engine.js?v=1.1.0',
+  './js/app.js?v=1.1.0',
   './manifest.json',
   './icons/favicon-32.png',
   './icons/icon-16.png',

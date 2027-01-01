@@ -57,6 +57,20 @@ def check(url):
                 break
             if r.stderr:
                 note = r.stderr.strip()[:160]
+            # 일부 지자체·출연기관 사이트는 중간 인증서 체인이 오래되어 일반 curl에서 SSL 오류(60)가 난다.
+            # 링크 자체가 살아 있는지 확인하기 위해 -k로 한 번 더 확인한다(응답 200이면 통과).
+            if "SSL certificate" in note or "60" in status:
+                r2 = subprocess.run(
+                    ["curl", "-sS", "-k", "-o", "/dev/null", "-w", "%{http_code} %{url_effective}",
+                     "-L", "--max-time", "25", "-A", UA, url],
+                    capture_output=True, text=True, timeout=35)
+                out2 = (r2.stdout or "").strip()
+                if out2:
+                    parts = out2.split(" ", 1)
+                    if parts[0] == "200":
+                        status, eff = "200", (parts[1] if len(parts) > 1 else url)
+                        note = "ok (체인 만료 사이트: -k 재확인)"
+                        break
         except Exception as e:  # noqa
             note = str(e)[:160]
     ok = (status == "200")
