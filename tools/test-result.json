@@ -1,0 +1,482 @@
+{
+  "total": 95,
+  "passed": 95,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "홈: 제목",
+      "ok": true,
+      "detail": "지원ON — 소상공인 정부지원 전수 매칭 | 브로커 0원"
+    },
+    {
+      "name": "홈: 데이터 60건 이상",
+      "ok": true,
+      "detail": "88"
+    },
+    {
+      "name": "홈: 검증 카운트 표시 일치",
+      "ok": true,
+      "detail": "88"
+    },
+    {
+      "name": "홈: 지역 16개 시도",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "홈: 금지 문구 0건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "홈: © DAONSOFT 표기",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "홈: 유형 타일 8개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "홈: 빠른칩 6개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "홈: 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "홈: 390 뷰포트",
+      "ok": true,
+      "detail": "{'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "빠른칩→결과: 결과 화면 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "빠른칩: 매출 감소 결과 1건 이상",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "빠른칩: 프로필 칩에 매출 감소",
+      "ok": true,
+      "detail": "전국 공통\n매출 감소"
+    },
+    {
+      "name": "빠른칩: 모든 카드에 이유 한 줄",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "빠른칩: 카드 공식 링크 https",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "진단: 1단계 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "진단: 지역 선택지 17개(전국+16)",
+      "ok": true,
+      "detail": "17"
+    },
+    {
+      "name": "진단: 2단계 업력 6개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "진단: 3단계 고민 9개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "진단: 고민 다중선택 2개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "진단→결과 화면",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "진단: 결과 10건 이상",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "진단: 칩 '전남광주통합특별시'",
+      "ok": true,
+      "detail": "전남광주통합특별시\n업력 7년 이상\n매출 감소\n대출·이자 부담\n중장년 (40세 이상)\n외식·숙박"
+    },
+    {
+      "name": "진단: 칩 '업력 7년 이상'",
+      "ok": true,
+      "detail": "전남광주통합특별시\n업력 7년 이상\n매출 감소\n대출·이자 부담\n중장년 (40세 이상)\n외식·숙박"
+    },
+    {
+      "name": "진단: 칩 '매출 감소'",
+      "ok": true,
+      "detail": "전남광주통합특별시\n업력 7년 이상\n매출 감소\n대출·이자 부담\n중장년 (40세 이상)\n외식·숙박"
+    },
+    {
+      "name": "진단: 칩 '대출·이자 부담'",
+      "ok": true,
+      "detail": "전남광주통합특별시\n업력 7년 이상\n매출 감소\n대출·이자 부담\n중장년 (40세 이상)\n외식·숙박"
+    },
+    {
+      "name": "진단: 칩 '중장년'",
+      "ok": true,
+      "detail": "전남광주통합특별시\n업력 7년 이상\n매출 감소\n대출·이자 부담\n중장년 (40세 이상)\n외식·숙박"
+    },
+    {
+      "name": "진단: 칩 '외식·숙박'",
+      "ok": true,
+      "detail": "전남광주통합특별시\n업력 7년 이상\n매출 감소\n대출·이자 부담\n중장년 (40세 이상)\n외식·숙박"
+    },
+    {
+      "name": "진단: 1순위가 핵심 자금/보증 제도",
+      "ok": true,
+      "detail": "['2027년 소상공인 정책자금 융자사업', '대환대출 (고금리 → 연 4.5% 고정)', '소상공인 이차보전 (2027년 신설)', '소상공인 정책자금 상환연장', '소상공인 특례 햇살론카드 (서민금융진흥원)']"
+    },
+    {
+      "name": "진단: 1순위 이유 한 줄 존재",
+      "ok": true,
+      "detail": "✔\n업력과 무관하게 소상공인이라면 정책자금 6개 유형 중 맞는 자금을 찾을 수 있음"
+    },
+    {
+      "name": "진단: 지역 전용 제도 포함 가능",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "진단: 390 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "상세: 시트 열림",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "상세: 제목 존재",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "상세: 준비서류 체크박스",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "상세: 공식 링크 https",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "상세: 출처·확인일 표기",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "상세: 체크리스트 localStorage 저장",
+      "ok": true,
+      "detail": "{\"pf-overview\":[true,false,false,false,false]}"
+    },
+    {
+      "name": "상세: 금지 문구 0건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "상세: 시트 닫힘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "즐겨찾기: 저장 1건",
+      "ok": true,
+      "detail": "['pf-overview']"
+    },
+    {
+      "name": "즐겨찾기: 목록 1건 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "즐겨찾기: 빈 안내 숨김",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "즐겨찾기: 새로고침 후 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "자연어: 결과 화면",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "자연어: 외식·숙박 인식",
+      "ok": true,
+      "detail": "전국 공통\n업력 폐업 예정·완료\n대출·이자 부담\n매출 감소\n폐업·재기\n외식·숙박"
+    },
+    {
+      "name": "자연어: 폐업·재기 인식",
+      "ok": true,
+      "detail": "전국 공통\n업력 폐업 예정·완료\n대출·이자 부담\n매출 감소\n폐업·재기\n외식·숙박"
+    },
+    {
+      "name": "자연어: 대출·이자 인식",
+      "ok": true,
+      "detail": "전국 공통\n업력 폐업 예정·완료\n대출·이자 부담\n매출 감소\n폐업·재기\n외식·숙박"
+    },
+    {
+      "name": "자연어: 매출 감소 인식",
+      "ok": true,
+      "detail": "전국 공통\n업력 폐업 예정·완료\n대출·이자 부담\n매출 감소\n폐업·재기\n외식·숙박"
+    },
+    {
+      "name": "자연어: 희망리턴패키지 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "자연어: 새출발기금 또는 채무조정 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "자연어: 결과 1건 이상",
+      "ok": true,
+      "detail": "36"
+    },
+    {
+      "name": "전체: 총 건수 일치",
+      "ok": true,
+      "detail": "총 88건 · 확인일 2027-01-01"
+    },
+    {
+      "name": "전체: 유형 필터 9개(전체+8)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "전체: 지역 셀렉트 18개(전체·전국+16)",
+      "ok": true,
+      "detail": "18"
+    },
+    {
+      "name": "전체: 업력 셀렉트 7개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "전체: 유형 필터 동작",
+      "ok": true,
+      "detail": "조건에 맞는 제도 13건"
+    },
+    {
+      "name": "전체: 검색 '점포철거' 결과",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "전체: 전남광주 필터 → 광주신보",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "전체: 전남광주 필터 → 전남신보",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "전체: 전남광주 필터 → 청년창업 특례보증",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "전체: 다른 지역 제도 제외(서울 다시서기 없음)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "전체: 업력 폐업 필터 → 희망리턴패키지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "전체: 업력 폐업 필터에도 전체 대상 제도(노란우산) 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "브로커: 화면 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "브로커: 성공보수 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "브로커: 신고처 1357·1332·110·112",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "브로커: 원터치 전화 10개",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "브로커: tel: 링크",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "브로커: 금지 문구 0건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "브로커: 390 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "PWA: manifest.json 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "PWA: sw.js 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "PWA: privacy.html 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "PWA: icons/icon-192.png 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "PWA: icons/icon-512.png 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "PWA: manifest 이름",
+      "ok": true,
+      "detail": "지원ON — 소상공인 정부지원 전수 매칭"
+    },
+    {
+      "name": "PWA: manifest 아이콘 4개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "개인정보: 페이지 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "개인정보: 수집 없음 명시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "개인정보: 금지 문구 0건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "요청 실패 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "로컬 4xx/5xx 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "360: 홈 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'sw': 360, 'iw': 360}"
+    },
+    {
+      "name": "360: 뷰포트 폭",
+      "ok": true,
+      "detail": "{'sw': 360, 'iw': 360}"
+    },
+    {
+      "name": "360: 진단 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'sw': 360, 'iw': 360}"
+    },
+    {
+      "name": "360: 폐업 조건 결과 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360: 서울 폐업 → 서울형 다시서기 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360: 서울 폐업 → 희망리턴패키지 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360: 결과 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'sw': 360, 'iw': 360}"
+    },
+    {
+      "name": "360: 전체 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'sw': 360, 'iw': 360}"
+    },
+    {
+      "name": "360: 브로커 가로 넘침 없음",
+      "ok": true,
+      "detail": "{'sw': 360, 'iw': 360}"
+    },
+    {
+      "name": "360: 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "360: 요청 실패 0",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

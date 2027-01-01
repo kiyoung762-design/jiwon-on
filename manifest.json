@@ -1,0 +1,25 @@
+{
+  "name": "지원ON — 소상공인 정부지원 전수 매칭",
+  "short_name": "지원ON",
+  "description": "브로커 0원. 지역·업력·고민 5가지만 고르면 2027년 소상공인 정부지원(정책자금·보조금·보증·고용·폐업·세제)을 공식 신청 링크와 전화번호로 바로 연결합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1E9",
+  "theme_color": "#0B1B33",
+  "categories": ["finance", "business", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "1분 상황 진단", "short_name": "진단", "url": "./#/diagnose", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "전체 지원제도", "short_name": "전체", "url": "./#/all", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "브로커 주의보", "short_name": "브로커", "url": "./#/broker", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

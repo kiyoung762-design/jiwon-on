@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1B33">
+<title>지원ON — 소상공인 정부지원 전수 매칭 | 브로커 0원</title>
+<meta name="description" content="업력 있는 소상공인·자영업자·폐업 예정 사장님을 위한 정부지원 전수 매칭. 2027년 정책자금·보조금·보증·고용·폐업·세제 지원을 1분 상황 진단으로 찾고 공식 링크로 바로 신청하세요. 브로커 0원.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://kiyoung762-design.github.io/jiwon-on/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="지원ON — 소상공인 정부지원 전수 매칭">
+<meta property="og:description" content="브로커 0원. 내 상황만 알려주면 2027년 정부지원을 공식 링크로 바로 연결합니다. 업력 3년·5년·10년+ 사장님, 폐업·재기까지.">
+<meta property="og:url" content="https://kiyoung762-design.github.io/jiwon-on/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css?v=1.0.0">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">ON</div>
+      <div class="brand-text">
+        <span class="brand-name">지원<em>ON</em></span>
+        <span class="brand-sub">브로커 0원 · 소상공인 정부지원 전수 매칭</span>
+      </div>
+    </div>
+    <button type="button" class="topbar-btn" id="topBrokerBtn" aria-label="브로커 피해 예방 가이드">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/></svg>
+      브로커 주의보
+    </button>
+  </header>
+
+  <main>
+    <!-- ══════════ 홈 ══════════ -->
+    <section id="view-home" class="view" aria-label="홈">
+      <div class="hero">
+        <span class="hero-kicker">2027.1.1 기준 · 공식 공고 원문만</span>
+        <h1>업력 있는 사장님도<br><em>받을 수 있는 지원</em>이 있습니다.</h1>
+        <p>정부지원은 창업·청년만의 것이 아닙니다. 지역·업력·고민 5가지만 고르면 지금 해당되는 지원제도와 공식 신청 링크·전화번호를 바로 찾아 드립니다. 수수료 0원.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-block" id="heroStartBtn">1분 상황 진단 시작 →</button>
+          <button type="button" class="btn btn-ghost btn-block" id="heroAllBtn">전체 지원제도 보기</button>
+        </div>
+        <div class="hero-facts">
+          <div class="hero-fact"><b id="statCount">0</b><span>검증된 지원제도</span></div>
+          <div class="hero-fact"><b>100%</b><span>공식 링크 HTTP 200</span></div>
+          <div class="hero-fact"><b>0원</b><span>브로커 수수료</span></div>
+        </div>
+      </div>
+
+      <div class="quick-chips" id="quickChips" aria-label="빠른 상황 선택">
+        <button type="button" class="quick-chip" data-quick="7plus">🏪 업력 7년 이상</button>
+        <button type="button" class="quick-chip" data-quick="sales">📉 매출 감소</button>
+        <button type="button" class="quick-chip" data-quick="debt">💳 대출·이자 부담</button>
+        <button type="button" class="quick-chip" data-quick="close">🔁 폐업·재기</button>
+        <button type="button" class="quick-chip" data-quick="digital">⚙️ 설비·디지털</button>
+        <button type="button" class="quick-chip" data-quick="tax">🏦 세금·노란우산</button>
+      </div>
+
+      <button type="button" class="broker-banner" id="homeBrokerBanner" style="width:100%;text-align:left">
+        <span class="ico" aria-hidden="true">🛡️</span>
+        <span>
+          <b>컨설팅·성공보수 10~30%를 요구하나요?</b>
+          <span>대부분은 무료로 혼자 신청할 수 있습니다. 불법 브로커 신고처와 무료 상담 번호를 확인하세요.</span>
+        </span>
+      </button>
+
+      <div class="section-head">
+        <h2 class="section-title">2027년, 이렇게 달라졌어요</h2>
+        <span class="small muted">확인일 2027-01-01</span>
+      </div>
+      <div class="change-list">
+        <div class="change-item"><span class="dot"></span><div><b>정책자금 4조 5,500억 원 · 이차보전 신설</b><p>대리대출 1월 4일, 직접대출 1월 11일, 성장촉진자금 1월 26일 접수. 이차보전(최대 1억 원·3년·2%p)은 3월 공고.</p></div></div>
+        <div class="change-item"><span class="dot"></span><div><b>신용취약자금 1조 · 재도전특별자금 2,000억</b><p>중·저신용(NCB 839점 이하) 전용 자금이 1조 원으로, 재도전특별자금은 2배로 늘었습니다.</p></div></div>
+        <div class="change-item"><span class="dot"></span><div><b>건강돌봄 10만 원 · 청년창업 안심보험 신설</b><p>국가 건강검진을 받으면 10만 원(7월~), 창업 5년 미만 청년은 보험료 60~80% 지원(7월~). 산재보험료 지원도 새로 생겼습니다(3월~).</p></div></div>
+        <div class="change-item"><span class="dot"></span><div><b>두루누리 국민연금 지원율 80% → 60%</b><p>2027년 1월부터 국민연금 보험료율이 10%로 오르고, 두루누리 지원율은 60%(월 최대 138,000원)로 조정됩니다.</p></div></div>
+        <div class="change-item"><span class="dot"></span><div><b>2026년 한시 지원은 종료</b><p>경영안정 바우처(25만 원)·배달·택배비 지원은 2027년 예산이 없어 종료되어 이 앱에서도 뺐습니다.</p></div></div>
+        <div class="change-item"><span class="dot"></span><div><b>광주·전남 → 전남광주통합특별시</b><p>2026년 7월 1일 통합 출범으로 광역자치단체가 16개 시도로 재편되었습니다. 지역 선택도 16개 시도 기준입니다.</p></div></div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">지원 유형 한눈에</h2>
+        <button type="button" class="section-more" id="homeAllLink">전체 보기 →</button>
+      </div>
+      <div class="type-grid" id="typeGrid"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">이런 고민, 이 제도부터</h2>
+      </div>
+      <div class="result-card">
+        <div class="result-top">
+          <div class="rank r1">1</div>
+          <div>
+            <div class="result-title">대출 이자 = 고금리 그대로? → 대환대출·이차보전</div>
+            <div class="result-org">중소벤처기업부 · 소상공인시장진흥공단</div>
+          </div>
+        </div>
+        <p class="result-sum">연 7% 이상 고금리 대출은 연 4.5% 고정금리로 갈아타고(대환대출), 은행 대출은 이자의 2~3%p를 정부가 3년간 대신 냅니다(이차보전).</p>
+        <div class="result-actions">
+          <button type="button" class="btn btn-sm btn-navy" data-goto-concern="debt">대출·이자 지원 찾기</button>
+        </div>
+      </div>
+      <div class="result-card" style="margin-top:10px">
+        <div class="result-top">
+          <div class="rank r1">1</div>
+          <div>
+            <div class="result-title">장사가 안 돼 문을 닫아야 한다면 → 희망리턴패키지</div>
+            <div class="result-org">소상공인시장진흥공단</div>
+          </div>
+        </div>
+        <p class="result-sum">점포철거비 최대 600만 원, 사업정리·세무·법률·채무조정 컨설팅, 전직장려수당 100만 원, 재기사업화 자금 최대 2,000만 원까지 한 번에.</p>
+        <div class="result-actions">
+          <button type="button" class="btn btn-sm btn-navy" data-goto-concern="close">폐업·재기 지원 찾기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 진단 ══════════ -->
+    <section id="view-diagnose" class="view" hidden aria-label="1분 상황 진단">
+      <div class="diag-top">
+        <div class="section-head" style="margin-top:4px">
+          <h2 class="section-title">1분 상황 진단</h2>
+          <span class="small muted">5가지만 고르세요</span>
+        </div>
+        <div class="nl-box">
+          <label for="nlInput">💬 말하듯 적어 주세요 (선택)</label>
+          <textarea id="nlInput" placeholder="예) 치킨집 8년째인데 배달수수료랑 대출이자 때문에 폐업 고민이야" inputmode="text"></textarea>
+          <div class="nl-foot">
+            <span class="hint">예: &ldquo;광주에서 미용실 5년째, 매출이 반으로 줄었어요&rdquo;</span>
+            <button type="button" class="btn btn-navy btn-sm" id="nlBtn">매칭하기</button>
+          </div>
+        </div>
+
+        <div class="wizard">
+          <div class="wiz-progress">
+            <div class="wiz-bars" id="wizBars" aria-hidden="true"></div>
+            <span class="wiz-step-label" id="wizLabel">1 / 5</span>
+          </div>
+          <div class="wiz-card" id="wizCard"></div>
+          <div class="wiz-actions">
+            <button type="button" class="btn btn-ghost" id="wizPrev">← 이전</button>
+            <button type="button" class="btn btn-primary" id="wizNext">다음 →</button>
+          </div>
+          <div style="text-align:center">
+            <button type="button" class="wiz-skip" id="wizSkip">이 항목 건너뛰기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 결과 ══════════ -->
+    <section id="view-results" class="view" hidden aria-label="매칭 결과">
+      <div class="res-head">
+        <h2 class="res-title">사장님께 해당되는 지원은 <b id="resCount">0</b>건</h2>
+        <div class="profile-chips" id="resProfile"></div>
+        <p class="res-summary" id="resSummary"></p>
+        <div class="res-tools">
+          <button type="button" class="btn btn-sm btn-ghost" id="resEditBtn">조건 수정</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="resAllBtn">전체 제도 보기</button>
+        </div>
+      </div>
+      <div class="list-wrap" id="resList"></div>
+      <div class="more-wrap" id="resMoreWrap"></div>
+    </section>
+
+    <!-- ══════════ 전체 목록 ══════════ -->
+    <section id="view-all" class="view" hidden aria-label="전체 지원제도">
+      <div class="section-head" style="margin-top:4px">
+        <h2 class="section-title">전체 지원제도</h2>
+        <span class="small muted" id="allCountTop"></span>
+      </div>
+      <div class="list-tools">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="allSearch" placeholder="제도명·기관·내용 검색 (예: 점포철거, 노란우산)" aria-label="지원제도 검색">
+        </div>
+        <div class="filter-row" id="allTypeFilters" aria-label="유형 필터"></div>
+        <div class="list-sort">
+          <select id="allRegion" aria-label="지역 필터"></select>
+          <select id="allTenure" aria-label="업력 필터"></select>
+        </div>
+        <div class="list-count" id="allCount"></div>
+      </div>
+      <div class="list-wrap" id="allList"></div>
+      <div class="more-wrap" id="allMoreWrap"></div>
+    </section>
+
+    <!-- ══════════ 브로커 가이드 ══════════ -->
+    <section id="view-broker" class="view" hidden aria-label="브로커 피해 예방 가이드">
+      <div class="broker-hero">
+        <span class="bk-kicker">브로커 피해 예방 가이드</span>
+        <h2>정부지원은 대부분<br>혼자서 무료로 신청합니다.</h2>
+        <p>정부·공공기관은 지원사업 공고를 <b>기업마당·소상공인24·각 기관 누리집</b>에 모두 공개합니다. 신청 수수료를 받지 않으며, 알선 대가로 성공보수를 요구하지도 않습니다.</p>
+        <span class="big">컨설팅·성공보수 10~30% 요구는 멈춰야 할 신호</span>
+      </div>
+
+      <div class="section-head"><h2 class="section-title">브로커가 하는 말 vs 사실</h2></div>
+      <div class="myth-list">
+        <div class="myth">
+          <div class="say"><i>🗣️</i>&ldquo;정부 지원은 아는 사람만 받는다. 정보가 비싸다.&rdquo;</div>
+          <div class="fact"><i>✅</i>모든 공고는 기업마당(1357)·소상공인24(1533-0100)에 무료 공개됩니다. 조건과 일정은 공고문에 그대로 적혀 있습니다.</div>
+        </div>
+        <div class="myth">
+          <div class="say"><i>🗣️</i>&ldquo;성공하면 지원금의 20%만 주세요. 대출 1억이면 수수료 몇 백.&rdquo;</div>
+          <div class="fact"><i>✅</i>정책자금·보증·보조금 신청에는 공식 수수료가 0원입니다. 정당한 컨설팅 대가와 달리, 지원금 수령을 조건으로 한 선수수료·성공보수는 피해 사례가 많습니다.</div>
+        </div>
+        <div class="myth">
+          <div class="say"><i>🗣️</i>&ldquo;신청 대행비·서류비를 먼저 입금하세요.&rdquo;</div>
+          <div class="fact"><i>✅</i>공공기관은 선납금·보증금·계좌이체를 요구하지 않습니다. 입금 요구는 거절하고 1357·1332로 확인하세요.</div>
+        </div>
+        <div class="myth">
+          <div class="say"><i>🗣️</i>&ldquo;사장님은 자격이 안 되니 나를 통해야 합니다.&rdquo;</div>
+          <div class="fact"><i>✅</i>자격은 공고문에 명시된 업력·매출·지역으로 결정됩니다. 애매하면 공식 콜센터에 무료로 문의하면 됩니다.</div>
+        </div>
+        <div class="myth">
+          <div class="say"><i>🗣️</i>&ldquo;대출 이자·폐업 빚은 브로커가 채무조정해 줍니다.&rdquo;</div>
+          <div class="fact"><i>✅</i>채무조정은 <b>새출발기금(1660-1378)</b>, <b>신용회복위원회(1600-5500)</b> 같은 공적 절차를 무료로 직접 이용합니다.</div>
+        </div>
+      </div>
+
+      <div class="section-head"><h2 class="section-title">원터치 신고처 · 무료 상담</h2><span class="small muted">탭하면 전화로 연결</span></div>
+      <div class="hotline-list">
+        <div class="hotline"><span class="ico">🏛️</span><div class="info"><b>불법 브로커 신고 · 중기부</b><span>중소기업 통합콜센터</span></div><a class="tel-btn" href="tel:1357">1357</a></div>
+        <div class="hotline"><span class="ico">🚨</span><div class="info"><b>불법 금융투자·유사수신 신고 · 금융감독원</b><span>1332 불법금융신고센터</span></div><a class="tel-btn" href="tel:1332">1332</a></div>
+        <div class="hotline"><span class="ico">📣</span><div class="info"><b>공익신고 · 국민권익위원회</b><span>국민신문고·청렴포털</span></div><a class="tel-btn" href="tel:110">110</a></div>
+        <div class="hotline"><span class="ico">🚓</span><div class="info"><b>사기 피해 · 경찰</b><span>범죄 신고</span></div><a class="tel-btn" href="tel:112">112</a></div>
+        <div class="hotline"><span class="ico">📞</span><div class="info"><b>소상공인 통합 상담 · 소진공</b><span>지원사업·정책자금</span></div><a class="tel-btn" href="tel:15330100">1533-0100</a></div>
+        <div class="hotline"><span class="ico">💳</span><div class="info"><b>서민금융 상담 · 서민금융진흥원</b><span>햇살론·대부업 대안</span></div><a class="tel-btn" href="tel:1397">1397</a></div>
+        <div class="hotline"><span class="ico">🤝</span><div class="info"><b>채무조정 상담 · 신용회복위원회</b><span>프리워크아웃·개인워크아웃</span></div><a class="tel-btn" href="tel:16005500">1600-5500</a></div>
+        <div class="hotline"><span class="ico">🔄</span><div class="info"><b>새출발기금 전담 콜센터</b><span>소상공인·자영업자 채무조정</span></div><a class="tel-btn" href="tel:16601378">1660-1378</a></div>
+        <div class="hotline"><span class="ico">🏦</span><div class="info"><b>지역신용보증재단 대표번호</b><span>신용보증재단중앙회</span></div><a class="tel-btn" href="tel:15887365">1588-7365</a></div>
+        <div class="hotline"><span class="ico">⚖️</span><div class="info"><b>불공정거래 피해상담 · 소진공 울화통</b><span>임대차·가맹 등 무료 법률상담</span></div><a class="tel-btn" href="tel:15990209">1599-0209</a></div>
+      </div>
+
+      <div class="section-head"><h2 class="section-title">의심될 때 이 순서로</h2></div>
+      <div class="guide-steps">
+        <div class="gstep"><span class="n">1</span><div><b>공식 누리집부터 직접 확인</b><span>기업마당(bizinfo.go.kr)·소상공인24(sbiz24.kr)에서 같은 공고를 찾아 자격·금액·기간을 직접 읽으세요. 주소 끝이 .go.kr / .or.kr 인지 확인합니다.</span></div></div>
+        <div class="gstep"><span class="n">2</span><div><b>공식 콜센터에 물어보기</b><span>1357 · 1533-0100 · 1397 · 1375 · 1600-5500 은 모두 무료 상담입니다. &ldquo;이 사업이 맞나요?&rdquo;만 물어도 됩니다.</span></div></div>
+        <div class="gstep"><span class="n">3</span><div><b>수수료·입금 요구는 거절, 그리고 신고</b><span>계좌번호·현금을 요구하면 대화를 저장(문자·녹음·계약서 사진)하고 1357·1332·110으로 신고하세요.</span></div></div>
+        <div class="gstep"><span class="n">4</span><div><b>서류는 본인이 제출</b><span>공동인증서·주민등록번호·통장 비밀번호를 남에게 넘기지 마세요. 대리 신청이 필요하면 가족·공식 무료 상담 창구를 이용합니다.</span></div></div>
+      </div>
+
+      <div class="section-head"><h2 class="section-title">브로커 권유 시 내가 확인할 5가지</h2></div>
+      <div class="card">
+        <div class="check-list">
+          <div class="check-item"><span class="box"></span><span><b>공고가 실제로 공식 누리집에 있나?</b> — 없다면 그 사업은 존재하지 않을 수 있습니다.</span></div>
+          <div class="check-item"><span class="box"></span><span><b>수수료(컨설팅비·성공보수)가 먼저 요구되나?</b> — 공식 신청에는 수수료가 없습니다.</span></div>
+          <div class="check-item"><span class="box"></span><span><b>공동인증서·카드·계좌를 대신 맡기나?</b> — 절대 넘기지 않습니다.</span></div>
+          <div class="check-item"><span class="box"></span><span><b>&ldquo;100% 승인 보장&rdquo;이라고 말하나?</b> — 승인·선정은 기관 심사로만 결정됩니다.</span></div>
+          <div class="check-item"><span class="box"></span><span><b>공식 상담 번호로 사실 확인을 해봤나?</b> — 1357 · 1533-0100에서 무료 확인.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 즐겨찾기 ══════════ -->
+    <section id="view-favs" class="view" hidden aria-label="즐겨찾기">
+      <div class="section-head" style="margin-top:4px">
+        <h2 class="section-title">즐겨찾기</h2>
+        <span class="small muted" id="favCount"></span>
+      </div>
+      <div class="list-wrap" id="favList"></div>
+      <div class="empty" id="favEmpty" hidden><b>아직 저장한 제도가 없어요</b>카드의 ☆를 눌러 이 기기에 저장할 수 있습니다.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><b>© DAONSOFT</b> · 지원ON</p>
+    <p>모든 내용은 정부·공공기관 공식 공고 원문을 2027-01-01 확인한 것입니다. 신청 전 각 기관 공고문의 최신 내용을 꼭 다시 확인하세요.<br>지원 여부는 기관 심사로 결정되며, 이 앱은 대행·보증하지 않습니다. · <a href="privacy.html">개인정보 처리방침</a></p>
+  </footer>
+</div>
+
+<nav class="bottom-nav" aria-label="하단 메뉴">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-item on" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span>홈</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="diagnose">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+      <span>진단</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="all">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.6"/><rect x="14" y="4" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+      <span>전체</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="favs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9L3.5 9.7l5.9-.8L12 3.5z"/></svg>
+      <span>저장</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="broker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>브로커</span>
+    </button>
+  </div>
+</nav>
+
+<div id="sheetRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js?v=1.0.0"></script>
+<script src="js/engine.js?v=1.0.0"></script>
+<script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>
