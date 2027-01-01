@@ -1,11 +1,18 @@
 {
-  "app": "지원ON",
-  "checked_at": "2027-01-01T23:00:46+09:00",
-  "date_kst": "2027-01-01",
-  "total": 121,
-  "ok": 121,
+  "app": "정책자금백서",
+  "checked_at": "2027-01-02T01:59:44+09:00",
+  "date_kst": "2027-01-02",
+  "total": 135,
+  "ok": 135,
   "failed": 0,
   "results": [
+    {
+      "url": "https://ccei.creativekorea.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://ccei.creativekorea.or.kr/",
+      "note": ""
+    },
     {
       "url": "https://fanfandaero.kr",
       "status": "200",
@@ -56,6 +63,13 @@
       "note": ""
     },
     {
+      "url": "https://wbiz.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://wbiz.or.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.4insure.or.kr/ptl/totalinfo/tab02/page01.html",
       "status": "200",
       "ok": true,
@@ -82,6 +96,13 @@
       "ok": true,
       "effective_url": "https://www.bepa.kr/",
       "note": "ok (체인 만료 사이트: -k 재확인)"
+    },
+    {
+      "url": "https://www.bizinfo.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.bizinfo.go.kr/",
+      "note": ""
     },
     {
       "url": "https://www.busansinbo.or.kr",
@@ -399,6 +420,13 @@
       "note": ""
     },
     {
+      "url": "https://www.iris.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.iris.go.kr/main.do",
+      "note": ""
+    },
+    {
       "url": "https://www.jba.or.kr",
       "status": "200",
       "ok": true,
@@ -476,6 +504,55 @@
       "note": ""
     },
     {
+      "url": "https://www.kised.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kised.or.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.kised.or.kr/menu.es?mid=a10203020000",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kised.or.kr/menu.es?mid=a10203020000",
+      "note": ""
+    },
+    {
+      "url": "https://www.kised.or.kr/menu.es?mid=a10203060000",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kised.or.kr/menu.es?mid=a10203060000",
+      "note": ""
+    },
+    {
+      "url": "https://www.kised.or.kr/menu.es?mid=a10205020000",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kised.or.kr/menu.es?mid=a10205020000",
+      "note": ""
+    },
+    {
+      "url": "https://www.kised.or.kr/menu.es?mid=a10205030000",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kised.or.kr/menu.es?mid=a10205030000",
+      "note": ""
+    },
+    {
+      "url": "https://www.kised.or.kr/menu.es?mid=a10205040000",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kised.or.kr/menu.es?mid=a10205040000",
+      "note": ""
+    },
+    {
+      "url": "https://www.kised.or.kr/menu.es?mid=a10205050000",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kised.or.kr/menu.es?mid=a10205050000",
+      "note": ""
+    },
+    {
       "url": "https://www.klac.or.kr/",
       "status": "200",
       "ok": true,
@@ -494,6 +571,13 @@
       "status": "200",
       "ok": true,
       "effective_url": "https://www.kodit.or.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.kodit.or.kr/kodit/cm/cntnts/cntntsView.do?cntntsId=11075&mi=2535",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.kodit.or.kr/kodit/cm/cntnts/cntntsView.do?cntntsId=11075&mi=2535",
       "note": ""
     },
     {
@@ -567,6 +651,13 @@
       "note": ""
     },
     {
+      "url": "https://www.nts.go.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.nts.go.kr/",
+      "note": ""
+    },
+    {
       "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239084",
       "status": "200",
       "ok": true,
@@ -606,6 +697,13 @@
       "status": "200",
       "ok": true,
       "effective_url": "https://www.sbiz24.kr/",
+      "note": ""
+    },
+    {
+      "url": "https://www.seis.or.kr",
+      "status": "200",
+      "ok": true,
+      "effective_url": "https://www.seis.or.kr/mainPage.do",
       "note": ""
     },
     {

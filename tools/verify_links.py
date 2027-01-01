@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""「지원ON」 외부 공식 링크 HTTP 검증.
+"""「정책자금백서」 외부 공식 링크 HTTP 검증.
 
-js/data.js의 모든 공식 URL과 index.html·privacy.html의 외부 링크를 추출해
+js/data.js·js/data-startup.js의 모든 공식 URL과 index.html·privacy.html의 외부 링크를 추출해
 GET 요청(리다이렉트 추적)으로 상태 코드를 확인하고 tools/link-verification.json에 기록한다.
 
 사용: python3 tools/verify_links.py
@@ -22,7 +22,7 @@ UA = ("Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 "
 
 def extract_urls():
     urls = set()
-    for rel in ("js/data.js", "index.html", "privacy.html"):
+    for rel in ("js/data.js", "js/data-startup.js", "index.html", "privacy.html"):
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             continue
@@ -84,7 +84,7 @@ def main():
     results.sort(key=lambda x: (not x["ok"], x["url"]))
     now = datetime.now(KST).isoformat(timespec="seconds")
     out = {
-        "app": "지원ON",
+        "app": "정책자금백서",
         "checked_at": now,
         "date_kst": now[:10],
         "total": len(results),

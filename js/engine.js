@@ -1,4 +1,4 @@
-/* 「지원ON」 매칭 엔진 — 규칙 기반, 서버·추적 없음.
+/* 「정책자금백서」 매칭 엔진 — 규칙 기반, 서버·추적 없음.
  * 프로필(지역·업력·고민·나이·업종)을 지원제도의 대상 조건과 대조해 점수·이유를 계산하고,
  * 자연어 고민 입력은 키워드 사전으로 프로필+문장으로 해석합니다.
  */
@@ -27,6 +27,19 @@
     const i = window.JIWON_DATA.industries.find((x) => x.code === code);
     return i ? i.label : '';
   }
+  function trackLabel(code) {
+    const list = window.JIWON_DATA.tracks || [];
+    const t = list.find((x) => x.code === code);
+    return t ? t.label : '';
+  }
+  function stageInfo(code) {
+    const list = window.JIWON_DATA.startupStages || [];
+    return list.find((x) => x.code === code) || null;
+  }
+  function stageLabel(code) {
+    const s = stageInfo(code);
+    return s ? s.label : '';
+  }
 
   function has(arr, v) { return Array.isArray(arr) && arr.indexOf(v) !== -1; }
 
@@ -44,6 +57,11 @@
     window.JIWON_DATA.programs.forEach((p) => {
       let score = 0;
       const reasons = [];
+
+      /* 투트랙: 기존 사장님 트랙 / 창업 트랙. 'both'는 양쪽 모두에 포함 */
+      if (profile.track === 'existing' && p.track === 'startup') return;
+      if (profile.track === 'startup' && p.track === 'existing') return;
+      if (profile.track && p.track === profile.track) score += 0.3;
 
       /* 지역: '전국'은 누구나, 지역 지정 제도는 해당 지역만 */
       if (p.region !== '전국') {
@@ -159,11 +177,16 @@
    */
   function parseText(raw) {
     const text = String(raw || '').replace(/\s+/g, ' ');
-    const res = { tenure: '', concerns: [], age: '', ind: '', region: '', hits: [] };
+    const res = { tenure: '', concerns: [], age: '', ind: '', region: '', track: '', hits: [] };
     if (!text) return res;
+
+    /* 창업 트랙 단서 (예비·창업 준비·재창업) */
+    const startupHit = includesAny(text, ['예비창업', '예비 창업', '예비', '창업 준비', '창업하려', '창업할', '창업 중', '창업을', '스타트업', '사업자등록 전', '개업 전', '곧 창업', '재창업', '재도전']);
+    if (startupHit) res.track = 'startup';
 
     /* 폐업/예비/업력 */
     if (includesAny(text, ['예비', '창업 준비', '창업하려', '개업 전', '사업자등록 전', '곧 창업'])) res.tenure = 'pre';
+    else if (includesAny(text, ['재창업', '재도전'])) res.tenure = 'closed';
     else if (includesAny(text, ['폐업', '접을', '접으', '접고', '그만', '닫을', '닫아', '문 닫'])) res.tenure = 'closed';
     else {
       const m = text.match(/(\d+)\s*년\s*(?:째|차|동안|된|됐|운영|장사|하고|째라|째인)/);
@@ -212,6 +235,9 @@
     concernLabel: concernLabel,
     regionLabel: regionLabel,
     ageLabel: ageLabel,
-    industryLabel: industryLabel
+    industryLabel: industryLabel,
+    trackLabel: trackLabel,
+    stageLabel: stageLabel,
+    stageInfo: stageInfo
   };
 })();

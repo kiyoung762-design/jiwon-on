@@ -1,5 +1,7 @@
-/* 「지원ON」 앱 로직 v1.1.0 — 화면 전환, 1분 진단 마법사, 매칭 결과, 전체 검색(업종 필터), 재단·기관 찾기, 즐겨찾기, 상세 시트(따라하기 3단계·공고 요약 복사).
- * 모든 데이터는 js/data.js(2027-01-01 확인)이며, 외부 서버로 아무것도 보내지 않습니다. */
+/* 「정책자금백서」 앱 로직 v1.2.0 — 화면 전환, 투트랙(기존 사장님 / 창업 준비·초기), 1분 진단 마법사,
+ * 매칭 결과, 전체 검색(트랙 세그먼트·창업 단계·유형·업종 필터), 재단·기관 찾기, 즐겨찾기,
+ * 상세 시트(따라하기 3단계·공고 요약 복사).
+ * 모든 데이터는 js/data.js + js/data-startup.js(2027-01-02 확인)이며, 외부 서버로 아무것도 보내지 않습니다. */
 (function () {
   'use strict';
 
@@ -44,12 +46,27 @@
     ['바우처', '정해진 곳에 쓸 수 있는 이용권'],
     ['자부담', '내가 내는 몫'],
     ['온누리상품권', '전통시장에서 통하는 상품권'],
-    ['가산금리', '기본 금리에 더 붙는 이자']
+    ['가산금리', '기본 금리에 더 붙는 이자'],
+    ['팁스', '민간 투자사가 먼저 투자하고 정부가 R&D를 보태 주는 사업'],
+    ['TIPS', '민간 투자사가 먼저 투자하고 정부가 R&D를 보태 주는 사업'],
+    ['운영사', '창업기업을 골라 투자·보육하는 민간 투자사'],
+    ['초격차', 'AI·반도체·로봇 등 딥테크 기업을 키우는 사업'],
+    ['딥테크', '기술 난도가 높은 첨단 기술 창업'],
+    ['마일스톤', '성과를 통과하면 다음 단계 자금을 더 주는 방식'],
+    ['업력', '사업을 시작한 뒤 지난 기간'],
+    ['재창업', '폐업한 뒤 새로 사업을 다시 시작함'],
+    ['예비창업자', '아직 사업자등록을 하지 않은 창업 준비 중인 사람'],
+    ['창업기업확인서', '업력·창업 여부를 기관에서 증명해 주는 서류'],
+    ['지방우대권역', '2027년부터 세액감면에 쓰는 지역 구분(1~4권역)'],
+    ['엔젤투자', '개인이 창업 초기 기업에 직접 돈을 투자하는 것'],
+    ['크라우드펀딩', '온라인으로 여러 사람에게서 자금을 모으는 것'],
+    ['소득공제', '소득에서 빼고 세금을 매기는 금액'],
+    ['세액감면', '내야 할 세금 자체를 깎아 주는 것']
   ];
   function glossaryFor(p) {
     const hay = [p.title, p.summary, p.easyDesc, p.target, p.how, p.amount, p.period].join(' ');
     const out = [];
-    GLOSSARY.forEach((g) => { if (hay.indexOf(g[0]) !== -1 && out.length < 6) out.push(g); });
+    GLOSSARY.forEach((g) => { if (hay.indexOf(g[0]) !== -1 && out.length < 6 && !out.some((o) => o[0] === g[0])) out.push(g); });
     return out;
   }
 
@@ -57,16 +74,17 @@
   const state = {
     view: 'home',
     step: 0,
-    profile: Object.assign({ region: '', tenure: '', concerns: [], age: '', ind: '' }, readLS(LS_PROFILE, {})),
+    profile: Object.assign({ track: '', region: '', tenure: '', concerns: [], age: '', ind: '' }, readLS(LS_PROFILE, {})),
     results: [],
     resultLimit: 12,
-    all: { q: '', type: '', region: '', tenure: '', ind: '', limit: 20 },
+    all: { q: '', track: '', stage: '', type: '', region: '', tenure: '', ind: '', limit: 20 },
     orgsRegion: '',
     favs: readLS(LS_FAV, []),
     checks: readLS(LS_CHECKS, {}),
     sheetId: null
   };
   if (!Array.isArray(state.profile.concerns)) state.profile.concerns = [];
+  if (state.profile.track !== 'existing' && state.profile.track !== 'startup') state.profile.track = '';
 
   const TYPE_CLASS = {
     '자금·융자': 'b-win', '보조금·바우처': 'b-sub', '보증': 'b-boh', '고용·보험': 'b-job',
@@ -75,7 +93,7 @@
   function typeBadge(t) {
     return '<span class="badge type ' + (TYPE_CLASS[t] || '') + '">' + esc(t) + '</span>';
   }
-  function isSoon(p) { return /예정|추후|확인/.test(p.status || ''); }
+  function isSoon(p) { return /예정|추후|확인|미발표/.test(p.status || ''); }
   function statusBadge(p) {
     return '<span class="badge status' + (isSoon(p) ? ' soon' : '') + '">' + esc(p.status || '') + '</span>';
   }
@@ -87,9 +105,16 @@
     const name = first ? first.label : arr[0];
     return '<span class="ind-badge">' + (first && first.emoji ? esc(first.emoji) + ' ' : '') + esc(name) + (arr.length > 1 ? ' +' + (arr.length - 1) : '') + '</span>';
   }
+  function stageBadges(p) {
+    if (!p.stage || !p.stage.length) return '';
+    return p.stage.slice(0, 2).map((code) => {
+      const s = ENGINE.stageInfo(code);
+      return s ? '<span class="badge stage">' + s.emoji + ' ' + esc(s.label) + '</span>' : '';
+    }).join('');
+  }
   function regionChip(p) {
     if (p.region === '전국') return '';
-    return '<span class="chip gold" style="padding:2px 8px;font-size:10.5px">' + esc(ENGINE.regionLabel(p.region[0])) + '</span>';
+    return '<span class="chip gold" style="padding:2px 8px;font-size:10.5px">' + esc(ENGINE.regionLabel(p.region)) + '</span>';
   }
   function isFav(id) { return state.favs.indexOf(id) !== -1; }
   function toggleFav(id) {
@@ -130,15 +155,27 @@
     if (!opts.noHash && location.hash !== '#/' + view) history.pushState(null, '', '#/' + view);
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (view === 'results') renderResults();
-    if (view === 'all') renderAll();
+    if (view === 'all') { syncFilterChips(); renderAll(); }
     if (view === 'orgs') renderOrgs();
     if (view === 'favs') renderFavs();
     if (view === 'diagnose') renderWizard();
   }
 
   /* ── 홈 ── */
+  function trackCounts() {
+    let existing = 0, startup = 0;
+    DATA.programs.forEach((p) => {
+      if (p.track !== 'startup') existing += 1;
+      if (p.track !== 'existing') startup += 1;
+    });
+    return { existing: existing, startup: startup };
+  }
+
   function renderHome() {
     $('#statCount').textContent = DATA.programs.length;
+    const tc = trackCounts();
+    const ce = $('#trackCountExisting'); if (ce) ce.textContent = tc.existing;
+    const cs = $('#trackCountStartup'); if (cs) cs.textContent = tc.startup;
     const counts = {};
     DATA.types.forEach((t) => { counts[t] = 0; });
     DATA.programs.forEach((p) => { counts[p.type] = (counts[p.type] || 0) + 1; });
@@ -150,6 +187,7 @@
     $$('#typeGrid .type-tile').forEach((b) => {
       b.addEventListener('click', () => {
         state.all.type = b.getAttribute('data-type');
+        state.all.track = ''; state.all.stage = '';
         state.all.q = ''; state.all.region = ''; state.all.tenure = ''; state.all.ind = ''; state.all.limit = 20;
         const s = $('#allSearch'); if (s) s.value = '';
         const r = $('#allRegion'); if (r) r.value = '';
@@ -160,53 +198,92 @@
     });
   }
 
-  /* ── 진단 마법사 ── */
-  const STEPS = [
-    {
-      key: 'region', q: '어디에서 사업하고 계세요?', desc: '시·군·구가 아니라 시도만 고르면 됩니다. 지역 전용 지원도 함께 찾아드립니다.',
-      type: 'single', skipLabel: '전국 사업만 볼게요',
-      options: () => [{ code: '', label: '전국 공통', desc: '지역 무관 지원제도' }].concat(
-        DATA.regions.map((r) => ({ code: r.code, label: r.name, desc: r.code === '전남광주' ? '구 광주·전남 포함' : '' }))
-      )
-    },
-    {
-      key: 'tenure', q: '사업한 지 얼마나 됐어요? (업력)', desc: '업력이 있어도 받을 수 있는 지원이 많습니다. 폐업·재기는 따로 고르세요.',
-      type: 'single', skipLabel: '잘 모르겠어요',
-      options: () => DATA.tenures.map((t) => ({
-        code: t.code, label: t.label,
-        desc: { pre: '사업자등록 전', lt1: '1년 안', '1to3': '1년~3년', '3to7': '3년~7년', '7plus': '7년 이상', closed: '폐업·재기' }[t.code] || ''
-      }))
-    },
-    {
-      key: 'concerns', q: '지금 가장 큰 고민은 무엇인가요?', desc: '여러 개 고를 수 있어요. 고민에 맞는 지원을 위로 올려 드립니다.',
-      type: 'multi', skipLabel: '해당 없음',
-      options: () => DATA.concerns.map((c) => ({ code: c.code, label: c.label, emoji: c.emoji }))
-    },
-    {
-      key: 'age', q: '대표님 연령대는요?', desc: '청년 전용 지원(안심보험·청년 특례보증 등)을 구분하기 위해 씁니다.',
-      type: 'single', skipLabel: '상관없어요',
-      options: () => DATA.ages.map((a) => ({ code: a.code === 'all' ? '' : a.code, label: a.label, desc: a.code === 'youth' ? '만 39세 이하' : a.code === 'mid' ? '만 40세 이상' : '' }))
-    },
-    {
-      key: 'ind', q: '어떤 업종인가요?', desc: '업종 전용 지원(외식·전통시장·제조 등)을 골라 드립니다.',
-      type: 'single', skipLabel: '상관없어요',
-      options: () => DATA.industries.map((i) => ({ code: i.code, label: i.label, emoji: i.emoji }))
-    }
-  ];
+  /* ── 진단 마법사 (첫 단계에서 트랙을 먼저 가름) ── */
+  function tenureMap() {
+    return { pre: '사업자등록 전', lt1: '1년 안', '1to3': '1년~3년', '3to7': '3년~7년', '7plus': '7년 이상', closed: '폐업·재기' };
+  }
+  const STARTUP_CONCERNS = ['fund', 'growth', 'digital', 'labor', 'tax', 'close'];
+
+  function steps() {
+    const track = state.profile.track || '';
+    const tm = tenureMap();
+    let tCodes = ['pre', 'lt1', '1to3', '3to7', '7plus', 'closed'];
+    if (track === 'existing') tCodes = ['lt1', '1to3', '3to7', '7plus', 'closed'];
+    if (track === 'startup') tCodes = ['pre', 'lt1', '1to3', '3to7'];
+    const concernCodes = track === 'startup' ? STARTUP_CONCERNS : DATA.concerns.map((c) => c.code);
+    return [
+      {
+        key: 'track', q: '어느 쪽이세요?', desc: '둘 중 하나만 고르면 그 트랙에 맞는 질문만 이어집니다.',
+        type: 'single', skipLabel: '둘 다 볼게요',
+        options: () => [
+          { code: 'existing', emoji: '🏪', label: '기존 사장님', desc: '운영 중 · 폐업 예정 사장님' },
+          { code: 'startup', emoji: '🚀', label: '창업 준비·초기', desc: '예비창업 · 초기 3년↓ · 재창업' }
+        ]
+      },
+      {
+        key: 'region', q: '어디에서 사업하고 계세요?', desc: '시·군·구가 아니라 시도만 고르면 됩니다. 지역 전용 지원도 함께 찾아드립니다.',
+        type: 'single', skipLabel: '전국 사업만 볼게요',
+        options: () => [{ code: '', label: '전국 공통', desc: '지역 무관 지원제도' }].concat(
+          DATA.regions.map((r) => ({ code: r.code, label: r.name, desc: r.code === '전남광주' ? '구 광주·전남 포함' : '' }))
+        )
+      },
+      {
+        key: 'tenure',
+        q: track === 'startup' ? '창업 단계가 어디인가요?' : '사업한 지 얼마나 됐어요? (업력)',
+        desc: track === 'startup' ? '아직 사업자등록 전이면 예비창업을 고르세요. 업력 기준은 공고일 기준입니다.'
+          : '업력이 있어도 받을 수 있는 지원이 많습니다. 폐업·재기는 따로 고르세요.',
+        type: 'single', skipLabel: '잘 모르겠어요',
+        options: () => tCodes.map((c) => ({ code: c, label: ENGINE.tenureLabel(c), desc: tm[c] || '' }))
+      },
+      {
+        key: 'concerns', q: track === 'startup' ? '지금 가장 필요한 것은?' : '지금 가장 큰 고민은 무엇인가요?',
+        desc: '여러 개 고를 수 있어요. 고른 것에 맞는 지원을 위로 올려 드립니다.',
+        type: 'multi', skipLabel: '해당 없음',
+        options: () => DATA.concerns.filter((c) => concernCodes.indexOf(c.code) !== -1).map((c) => ({ code: c.code, label: c.label, emoji: c.emoji }))
+      },
+      {
+        key: 'age', q: '대표님 연령대는요?', desc: '청년·중장년 전용 지원(청년창업사관학교·중장년 기술창업센터 등)을 구분하기 위해 씁니다.',
+        type: 'single', skipLabel: '상관없어요',
+        options: () => DATA.ages.map((a) => ({ code: a.code === 'all' ? '' : a.code, label: a.label, desc: a.code === 'youth' ? '만 39세 이하' : a.code === 'mid' ? '만 40세 이상' : '' }))
+      },
+      {
+        key: 'ind', q: '어떤 업종인가요?', desc: '업종 전용 지원(외식·전통시장·제조 등)을 골라 드립니다.',
+        type: 'single', skipLabel: '상관없어요',
+        options: () => DATA.industries.map((i) => ({ code: i.code, label: i.label, emoji: i.emoji }))
+      }
+    ];
+  }
+
+  function setTrack(t) {
+    const prev = state.profile.track || '';
+    const next = (t === 'existing' || t === 'startup') ? t : '';
+    state.profile.track = next;
+    const ten = state.profile.tenure;
+    if (next === 'existing' && ten === 'pre') state.profile.tenure = '';
+    if (next === 'startup' && (ten === '7plus' || ten === 'closed')) state.profile.tenure = '';
+    /* 트랙을 바꾸면 앞서 고른 고민은 의미가 달라지므로 비워 둔다 */
+    if (prev !== next && Array.isArray(state.profile.concerns)) state.profile.concerns = [];
+    saveProfile();
+  }
 
   function renderWizard() {
+    const STEPS = steps();
+    if (state.step < 0) state.step = 0;
+    if (state.step > STEPS.length - 1) state.step = STEPS.length - 1;
     const step = STEPS[state.step];
     $('#wizLabel').textContent = (state.step + 1) + ' / ' + STEPS.length;
     $('#wizBars').innerHTML = STEPS.map((_, i) => '<i class="' + (i <= state.step ? 'on' : '') + '"></i>').join('');
+    const hint = $('#diagStepHint');
+    if (hint) hint.textContent = state.profile.track === 'existing' ? '🏪 기존 사장님 트랙' : (state.profile.track === 'startup' ? '🚀 창업 준비·초기 트랙' : '트랙부터 고르세요');
     const opts = step.options();
     const cur = state.profile[step.key];
     let html = '<div class="wiz-q">' + esc(step.q) + '</div><div class="wiz-desc">' + esc(step.desc) + '</div>';
-    html += '<div class="opt-grid" role="group" aria-label="' + esc(step.q) + '">';
+    html += '<div class="opt-grid' + (step.key === 'track' ? ' one' : '') + '" role="group" aria-label="' + esc(step.q) + '">';
     opts.forEach((o) => {
       let sel = false;
-      if (step.type === 'multi') sel = cur.indexOf(o.code) !== -1;
+      if (step.type === 'multi') sel = (cur || []).indexOf(o.code) !== -1;
       else sel = (cur || '') === o.code;
-      html += '<button type="button" class="opt' + (sel ? ' sel' : '') + '" data-opt="' + esc(o.code) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+      html += '<button type="button" class="opt' + (o.code === '' ? ' opt-common' : '') + (sel ? ' sel' : '') + '" data-opt="' + esc(o.code) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
         '<b>' + (o.emoji ? o.emoji + ' ' : '') + esc(o.label) + '</b>' +
         (o.desc ? '<span>' + esc(o.desc) + '</span>' : '') +
         '</button>';
@@ -224,6 +301,9 @@
           b.classList.toggle('sel', i === -1);
           b.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
           saveProfile();
+        } else if (step.key === 'track') {
+          setTrack(code);
+          renderWizard();
         } else {
           state.profile[step.key] = code;
           saveProfile();
@@ -242,13 +322,14 @@
 
   function saveProfile() { writeLS(LS_PROFILE, state.profile); }
   function nextStep() {
-    if (state.step < STEPS.length - 1) { state.step += 1; renderWizard(); }
+    if (state.step < steps().length - 1) { state.step += 1; renderWizard(); }
     else runMatch();
   }
   function prevStep() { if (state.step > 0) { state.step -= 1; renderWizard(); } }
   function skipStep() {
-    const step = STEPS[state.step];
-    if (step.type === 'multi') state.profile.concerns = [];
+    const step = steps()[state.step];
+    if (step.key === 'track') setTrack('');
+    else if (step.type === 'multi') state.profile.concerns = [];
     else state.profile[step.key] = '';
     saveProfile();
     nextStep();
@@ -264,6 +345,7 @@
   function profileChipsHtml() {
     const p = state.profile;
     const chips = [];
+    if (p.track) chips.push('<span class="pc track">' + esc(ENGINE.trackLabel(p.track)) + '</span>');
     chips.push('<span class="pc' + (p.region ? '' : ' gold') + '">' + esc(p.region ? ENGINE.regionLabel(p.region) : '전국 공통') + '</span>');
     if (p.tenure) chips.push('<span class="pc">업력 ' + esc(ENGINE.tenureLabel(p.tenure)) + '</span>');
     (p.concerns || []).forEach((c) => chips.push('<span class="pc gold">' + esc(ENGINE.concernLabel(c)) + '</span>'));
@@ -303,7 +385,7 @@
         '</div>' +
         '<button type="button" class="star-btn' + (fav ? ' on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="즐겨찾기">' + (fav ? '★' : '☆') + '</button>' +
       '</div>' +
-      '<div class="result-meta">' + typeBadge(p.type) + statusBadge(p) + regionChip(p) + indBadge(p) + '</div>' +
+      '<div class="result-meta">' + typeBadge(p.type) + statusBadge(p) + regionChip(p) + indBadge(p) + stageBadges(p) + '</div>' +
       (p.easyDesc ? '<p class="result-easy">' + esc(p.easyDesc) + '</p>' : '') +
       keyInfoHtml(p) +
       (opts.rank ? '<div class="why"><span class="q">✔</span><span>' + esc(p.why) + '</span></div>' + whyReason : '') +
@@ -317,10 +399,10 @@
     const list = state.results;
     $('#resCount').textContent = list.length;
     $('#resProfile').innerHTML = profileChipsHtml();
-    const hasCond = state.profile.tenure || (state.profile.concerns || []).length || state.profile.age || state.profile.ind || state.profile.region;
+    const hasCond = state.profile.tenure || (state.profile.concerns || []).length || state.profile.age || state.profile.ind || state.profile.region || state.profile.track;
     $('#resSummary').textContent = hasCond
       ? '선택하신 조건에 맞는 지원제도를 점수순으로 정리했습니다. 1~3순위부터 확인하고, 공식 링크에서 공고문을 꼭 다시 확인하세요.'
-      : '조건을 고르지 않아 전체 지원제도를 보여드립니다. “조건 수정”에서 지역·업력·고민을 고르면 더 정확해집니다.';
+      : '조건을 고르지 않아 전체 지원제도를 보여드립니다. “조건 수정”에서 트랙·지역·업력·고민을 고르면 더 정확해집니다.';
 
     const wrap = $('#resList');
     if (!list.length) {
@@ -348,20 +430,50 @@
 
   /* ── 전체 목록 ── */
   function typeFilterList() {
-    return ['전체'].concat(DATA.types).concat(['재단·기관']);
+    if (state.all.track === 'startup') return ['전체'].concat(DATA.types).concat(['재단·기관']);
+    return ['전체'].concat(DATA.types).concat(['🚀 창업']).concat(['재단·기관']);
   }
+
   function syncFilterChips() {
+    const tr = state.all.track || '';
+    /* 트랙 세그먼트 스위치 */
+    $$('#allTrackSeg .seg-btn').forEach((b) => {
+      b.classList.toggle('on', (b.getAttribute('data-track') || '') === tr);
+    });
+    /* 창업 단계 칩 (창업 트랙일 때만) */
+    const stageRow = $('#allStageFilters');
+    const stageLabel = $('#stageFilterLabel');
+    if (tr === 'startup') {
+      stageRow.hidden = false; stageLabel.hidden = false;
+      stageRow.innerHTML = '<button type="button" class="fchip' + (state.all.stage === '' ? ' on' : '') + '" data-fs="">전체 단계</button>' +
+        DATA.startupStages.map((s) =>
+          '<button type="button" class="fchip' + (state.all.stage === s.code ? ' on' : '') + '" data-fs="' + esc(s.code) + '">' + esc(s.emoji + ' ' + s.label) + '</button>'
+        ).join('');
+      $$('#allStageFilters .fchip').forEach((b) => b.addEventListener('click', () => {
+        state.all.stage = b.getAttribute('data-fs');
+        state.all.limit = 20;
+        syncFilterChips();
+        renderAll();
+      }));
+    } else {
+      stageRow.hidden = true; stageRow.innerHTML = ''; stageLabel.hidden = true; state.all.stage = '';
+    }
+    /* 유형 칩 */
     $('#allTypeFilters').innerHTML = typeFilterList().map((t) => {
-      const val = t === '전체' ? '' : (t === '재단·기관' ? '__org' : t);
+      const val = t === '전체' ? '' : (t === '재단·기관' ? '__org' : (t === '🚀 창업' ? '__startup' : t));
       return '<button type="button" class="fchip' + (state.all.type === val ? ' on' : '') + '" data-ft="' + esc(val) + '">' + esc(t) + '</button>';
     }).join('');
     $$('#allTypeFilters .fchip').forEach((b) => b.addEventListener('click', () => {
-      state.all.type = b.getAttribute('data-ft');
+      const v = b.getAttribute('data-ft');
+      if (v === '__startup') { setAllTrack('startup'); return; }
+      state.all.type = v;
       state.all.limit = 20;
       syncFilterChips();
       renderAll();
     }));
-    /* 업종 칩 */
+    /* 업종 칩: 창업 트랙에서는 숨김 (사장님·전체 트랙에서 11종 노출) */
+    const indBlock = $('#indFilterBlock');
+    if (indBlock) indBlock.hidden = (tr === 'startup');
     $('#allIndFilters').innerHTML = ['전체'].concat(DATA.industries.map((i) => i.code)).map((code) => {
       if (code === '전체') return '<button type="button" class="fchip ind' + (state.all.ind === '' ? ' on' : '') + '" data-fi="">전체 업종</button>';
       const it = indInfo(code);
@@ -373,12 +485,28 @@
       syncFilterChips();
       renderAll();
     }));
+    /* 업력 셀렉트는 창업 트랙에서는 단계 칩이 대신하므로 숨김 */
+    const sel = $('#allTenure');
+    if (sel) sel.style.display = (tr === 'startup') ? 'none' : '';
+  }
+
+  function setAllTrack(t) {
+    state.all.track = t || '';
+    state.all.stage = '';
+    state.all.type = '';
+    state.all.limit = 20;
+    if (t === 'startup') state.all.ind = '';
+    syncFilterChips();
+    renderAll();
   }
 
   function filteredPrograms() {
     const f = state.all;
     const q = (f.q || '').trim().toLowerCase();
     const list = DATA.programs.filter((p) => {
+      if (f.track === 'existing' && p.track === 'startup') return false;
+      if (f.track === 'startup' && p.track === 'existing') return false;
+      if (f.stage && (p.stage || []).indexOf(f.stage) === -1) return false;
       if (f.type === '__org') { if (!p.isOrg) return false; }
       else if (f.type && p.type !== f.type) return false;
       if (f.region && p.region !== '전국' && p.region.indexOf(f.region) === -1) return false;
@@ -404,7 +532,19 @@
         return ta - tb;
       });
     }
+    /* 창업 트랙: 창업 전용 사업 → 공통(both) → 창업 기관 순으로 먼저 보여 줌 */
+    if (f.track === 'startup' && !f.region && !f.tenure) {
+      const rk = (p) => (p.track === 'startup' && !p.isOrg) ? 0 : (p.track === 'both' ? 1 : 2);
+      list.sort((a, b) => rk(a) - rk(b));
+    }
     return list;
+  }
+
+  function trackScopeText() {
+    const tr = state.all.track;
+    if (tr === 'startup') return ' · 🚀 창업 트랙';
+    if (tr === 'existing') return ' · 🏪 사장님 트랙';
+    return '';
   }
 
   function renderAll() {
@@ -417,7 +557,7 @@
       const spec = list.filter((p) => (p.ind || ['all']).indexOf('all') === -1 && (p.ind || []).indexOf(f.ind) !== -1);
       const common = list.filter((p) => (p.ind || ['all']).indexOf('all') !== -1);
       const it = indInfo(f.ind);
-      $('#allCount').innerHTML = '조건에 맞는 제도 <b>' + list.length + '</b>건 · ' + esc(it.emoji + ' ' + it.label) + ' 전용 <b>' + spec.length + '</b>건';
+      $('#allCount').innerHTML = '조건에 맞는 제도 <b>' + list.length + '</b>건' + trackScopeText() + ' · ' + esc(it.emoji + ' ' + it.label) + ' 전용 <b>' + spec.length + '</b>건';
       if (!list.length) {
         wrap.innerHTML = '<div class="empty"><b>검색 결과가 없습니다</b>다른 업종·검색어나 필터를 시도해 보세요.</div>';
         $('#allMoreWrap').innerHTML = '';
@@ -444,7 +584,7 @@
       return;
     }
 
-    $('#allCount').innerHTML = '조건에 맞는 제도 <b>' + list.length + '</b>건';
+    $('#allCount').innerHTML = '조건에 맞는 제도 <b>' + list.length + '</b>건' + trackScopeText();
     if (!list.length) {
       wrap.innerHTML = '<div class="empty"><b>검색 결과가 없습니다</b>다른 검색어나 필터를 시도해 보세요.</div>';
       $('#allMoreWrap').innerHTML = '';
@@ -480,7 +620,7 @@
     const card = (p) =>
       '<article class="org-card" data-card="' + esc(p.id) + '">' +
         '<div class="org-top">' +
-          '<div class="org-mark" aria-hidden="true">🏢</div>' +
+          '<div class="org-mark" aria-hidden="true">' + (p.track === 'startup' ? '🚀' : '🏢') + '</div>' +
           '<div style="flex:1;min-width:0"><div class="result-title">' + esc(p.title) + '</div><div class="result-org">' + esc(p.org) + '</div></div>' +
         '</div>' +
         (p.easyDesc ? '<p class="result-easy">' + esc(p.easyDesc) + '</p>' : '') +
@@ -519,6 +659,13 @@
         '상담할 내용과 준비물(사업자등록증·신분증)을 챙겨요',
         '아래 [공식 신청 바로가기]를 눌러 홈페이지에서 상담 예약을 하거나 [📞 전화 문의]로 바로 전화해요',
         '예약 일시·담당자 이름을 메모해 두고 방문 전에 한 번 더 확인해요'
+      ];
+    }
+    if (p.track === 'startup') {
+      return [
+        '공고문에서 업력 기준일·나이·자격을 먼저 확인하고, 사업계획서 양식을 내려받아요',
+        '[공식 신청 바로가기](K-Startup·창업진흥원 등)를 눌러 본인인증 후 온라인 접수해요',
+        '접수번호와 담당 기관 연락처를 저장하고, 서류 원본은 접수 마감 전까지 보관해요'
       ];
     }
     if (type === '보증') {
@@ -571,7 +718,7 @@
   }
 
   function summaryText(p) {
-    return '[지원ON] ' + p.title + '\n' +
+    return '[정책자금백서] ' + p.title + '\n' +
       '· 기관: ' + p.org + '\n' +
       '· 신청기간: ' + (p.period || '공고 확인') + '\n' +
       '· 지원금액: ' + (p.amount || '공고 확인') + '\n' +
@@ -613,9 +760,9 @@
           terms.map((t) => '<span class="term-chip"><b>' + esc(t[0]) + '</b> ' + esc(t[1]) + '</span>').join('') +
         '</div></div>'
       : '';
-    const steps = stepsFor(p);
+    const stepsList = stepsFor(p);
     const stepsHtml = '<div class="steps-box"><h4>🚀 따라하기 3단계</h4><ol class="steps">' +
-      steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol></div>';
+      stepsList.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol></div>';
 
     const html =
       '<div class="sheet-backdrop" id="sheetBackdrop">' +
@@ -631,8 +778,8 @@
           (p.easyDesc ? '<p class="sheet-easy">' + esc(p.easyDesc) + '</p>' : '') +
           keyInfoHtml(p) +
           '<div class="sheet-meta">' + typeBadge(p.type) + statusBadge(p) +
-            '<span class="chip gold" style="padding:2px 8px;font-size:10.5px">' + esc(p.region === '전국' ? '전국' : ENGINE.regionLabel(p.region[0])) + '</span>' +
-            indBadge(p) +
+            '<span class="chip gold" style="padding:2px 8px;font-size:10.5px">' + esc(p.region === '전국' ? '전국' : ENGINE.regionLabel(p.region)) + '</span>' +
+            indBadge(p) + stageBadges(p) +
             '<span class="chip" style="padding:2px 8px;font-size:10.5px">확인일 ' + esc(DATA.checked) + '</span>' +
           '</div>' +
           stepsHtml +
@@ -685,29 +832,54 @@
   }
 
   /* ── 이벤트 바인딩 ── */
+  function startDiagnose(track) {
+    if (track) { setTrack(track); state.step = 1; }
+    else state.step = 0;
+    go('diagnose');
+  }
+
   function bindEvents() {
     $('#heroStartBtn').addEventListener('click', () => { state.step = 0; go('diagnose'); });
-    $('#heroAllBtn').addEventListener('click', () => go('all'));
-    $('#homeAllLink').addEventListener('click', () => go('all'));
+    $('#heroAllBtn').addEventListener('click', () => { state.all.track = ''; state.all.type = ''; go('all'); });
+    $('#homeAllLink').addEventListener('click', () => { state.all.track = ''; state.all.type = ''; go('all'); });
     const hOrgs = $('#homeOrgsBtn'); if (hOrgs) hOrgs.addEventListener('click', () => go('orgs'));
     $('#topBrokerBtn').addEventListener('click', () => go('broker'));
     $('#homeBrokerBanner').addEventListener('click', () => go('broker'));
 
+    /* 홈 2대 트랙 카드 */
+    $$('[data-track-go]').forEach((b) => b.addEventListener('click', () => {
+      const t = b.getAttribute('data-track-go');
+      state.all.track = t; state.all.stage = ''; state.all.type = ''; state.all.ind = ''; state.all.q = '';
+      state.all.region = ''; state.all.tenure = ''; state.all.limit = 20;
+      const s = $('#allSearch'); if (s) s.value = '';
+      const r = $('#allRegion'); if (r) r.value = '';
+      const tn = $('#allTenure'); if (tn) tn.value = '';
+      go('all');
+    }));
+    $$('[data-track-diag]').forEach((b) => b.addEventListener('click', () => startDiagnose(b.getAttribute('data-track-diag'))));
+
     $$('[data-quick]').forEach((b) => b.addEventListener('click', () => {
       const k = b.getAttribute('data-quick');
-      state.profile = { region: state.profile.region || '', tenure: '', concerns: [], age: '', ind: '' };
-      if (k === '7plus' || k === 'closed' || k === 'pre' || k === 'lt1') state.profile.tenure = k;
+      state.profile = { track: '', region: state.profile.region || '', tenure: '', concerns: [], age: '', ind: '' };
+      if (k === '7plus') { state.profile.track = 'existing'; state.profile.tenure = '7plus'; }
+      else if (k === 'pre') { state.profile.track = 'startup'; state.profile.tenure = 'pre'; }
+      else if (k === 'early') { state.profile.track = 'startup'; }
+      else if (k === 'lt1') state.profile.tenure = k;
+      else if (k === 'closed') state.profile.tenure = k;
       else state.profile.concerns = [k];
       saveProfile();
       runMatch();
     }));
     $$('[data-goto-concern]').forEach((b) => b.addEventListener('click', () => {
-      state.profile = { region: '', tenure: '', concerns: [b.getAttribute('data-goto-concern')], age: '', ind: '' };
+      state.profile = { track: '', region: '', tenure: '', concerns: [b.getAttribute('data-goto-concern')], age: '', ind: '' };
       saveProfile();
       runMatch();
     }));
 
     $$('.nav-item').forEach((b) => b.addEventListener('click', () => go(b.getAttribute('data-nav'))));
+
+    /* 전체 목록: 트랙 세그먼트 */
+    $$('#allTrackSeg .seg-btn').forEach((b) => b.addEventListener('click', () => setAllTrack(b.getAttribute('data-track'))));
 
     /* 진단 */
     $('#wizNext').addEventListener('click', nextStep);
@@ -716,12 +888,14 @@
     $('#nlBtn').addEventListener('click', () => {
       const parsed = ENGINE.parseText($('#nlInput').value);
       state.profile = {
+        track: parsed.track || '',
         region: parsed.region || '', tenure: parsed.tenure || '', concerns: parsed.concerns || [],
         age: parsed.age || '', ind: parsed.ind || ''
       };
+      if (state.profile.track === 'existing' && state.profile.tenure === 'pre') state.profile.tenure = '';
       saveProfile();
-      if (parsed.concerns.length === 0 && !parsed.tenure && !parsed.ind) {
-        toast('고민 키워드를 찾지 못했어요. 5단계 선택으로 진행해 주세요');
+      if (parsed.concerns.length === 0 && !parsed.tenure && !parsed.ind && !parsed.track) {
+        toast('고민 키워드를 찾지 못했어요. 선택형으로 진행해 주세요');
         state.step = 0;
         renderWizard();
         return;

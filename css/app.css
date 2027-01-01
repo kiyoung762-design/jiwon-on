@@ -1,4 +1,4 @@
-/* 「지원ON」 — 딥 네이비 + 로열 골드 + 아이보리 문서 톤 */
+/* 「정책자금백서」 — 딥 네이비 + 로열 골드 + 아이보리 문서 톤 */
 :root{
   --navy:#0B1B33;
   --navy-2:#14294A;
@@ -476,3 +476,58 @@ svg{display:block}
 .org-mark{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--gold-2);font-size:18px}
 .org-addr{font-size:12px;color:var(--ink-2);line-height:1.45;margin:4px 0 2px;word-break:keep-all;overflow-wrap:break-word}
 .filter-label{font-size:11.5px;font-weight:800;color:var(--gold-deep);margin:10px 2px 0;letter-spacing:.2px}
+
+
+/* ══════════ v1.2.0: 정책자금백서 브랜드 · 히어로 영상 · 투트랙(2대 트랙 카드·세그먼트 스위치·창업 단계 칩) ══════════ */
+.brand-mark{background:none;box-shadow:none;padding:0;width:38px;height:38px;border-radius:12px;overflow:visible}
+.brand-mark svg{width:100%;height:100%;display:block}
+
+/* 홈 히어로: 10초 실사 무음 영상 + 딥 네이비 스크림 */
+.hero{isolation:isolate}
+.hero::after{display:none}
+.hero-poster{position:absolute;inset:0;z-index:0;background:#0B1B33 url('../assets/jiwonon_hero_poster.jpg') center/cover no-repeat}
+.hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,27,51,.84) 0%,rgba(11,27,51,.60) 38%,rgba(11,27,51,.80) 78%,rgba(11,27,51,.90) 100%)}
+.hero-inner{position:relative;z-index:2}
+.hero h1{text-shadow:0 2px 14px rgba(5,12,24,.55)}
+.hero p{color:#D6E0EF;text-shadow:0 1px 8px rgba(5,12,24,.5)}
+@media (prefers-reduced-motion: reduce){
+  .hero-video{display:none}
+  .hero-poster{display:block}
+}
+
+/* 2대 트랙 선택 카드 */
+.track-pick{display:flex;flex-direction:column;gap:10px}
+.track-card{
+  position:relative;overflow:hidden;border-radius:20px;padding:15px 15px 14px;
+  border:1.5px solid var(--line-2);box-shadow:var(--shadow-sm);
+}
+.track-card.existing{background:linear-gradient(150deg,#FFF9EC,#FBEED2);border-color:#DDBF7E}
+.track-card.startup{background:linear-gradient(150deg,#EDF4FF,#DCE9FB);border-color:#B4CCEC}
+.track-top{display:flex;align-items:center;gap:11px}
+.track-emoji{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;flex:0 0 auto;background:var(--navy);color:var(--gold-2)}
+.track-card.startup .track-emoji{background:#123B6B;color:#BFE0FF}
+.track-head{display:flex;flex-direction:column;flex:1;min-width:0}
+.track-no{font-size:11px;font-weight:800;color:var(--gold-deep);letter-spacing:.2px}
+.track-card.startup .track-no{color:#2B5A96}
+.track-name{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--navy);letter-spacing:-.3px;line-height:1.25}
+.track-count{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--gold-deep);background:#fff;border:1px solid #E4D2A6;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.track-count b{font-size:15px;letter-spacing:-.2px}
+.track-card.startup .track-count{color:#2B5A96;border-color:#BBD3F1}
+.track-desc{font-size:12px;color:var(--ink-2);line-height:1.5;margin:9px 0 11px;word-break:keep-all}
+.track-actions{display:flex;gap:8px}
+.track-actions .track-go{flex:1}
+.track-actions .track-diag{flex:0 0 auto}
+.track-actions .btn{min-height:42px}
+
+/* 전체 제도: 투트랙 세그먼트 스위치 */
+.seg-switch{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:2px;
+  background:#EAE3D3;border:1px solid var(--line-2);border-radius:15px;padding:4px;
+}
+.seg-btn{padding:10px 4px;border-radius:11px;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.2px;line-height:1.2}
+.seg-btn.on{background:var(--navy);color:#F3E3BC;box-shadow:0 4px 10px rgba(11,27,51,.22)}
+
+/* 창업 단계 배지 */
+.badge.stage{background:#EAF3FF;color:#1F4C86;border:1px solid #C3D8F3}
+.pc.track{background:#14294A;color:var(--gold-2);border:1px solid rgba(201,162,75,.45)}
